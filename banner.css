@@ -1,770 +1,617 @@
-/* =========================================================
-        XLAND BANNER
-        VERSION 4.2 — NEON GLASS
-========================================================= */
+/* =====================================================
+   XLAND ADS 3.0
+   CINEMATIC MEDIUM EDITION
+   Neon / Glass / Dynamic Background / Responsive
+===================================================== */
 
 .banner-slider {
+    --ad-color: #38dfff;
+    --ad-color-2: #7467ff;
+    --ad-glow: rgba(56, 223, 255, 0.32);
+    --banner-image: none;
 
     position: relative;
-
-    width: 90%;
-    max-width: 1100px;
-
-    margin: 30px auto;
-
-    min-height: 190px;
-
-    display: flex;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
     align-items: center;
-    justify-content: space-between;
+    gap: 12px;
+
+    width: min(1080px, calc(100% - 32px));
+    min-height: 255px;
+    margin: 30px auto;
+    padding: 18px;
 
     overflow: hidden;
-
-    border-radius: 24px;
-
-    border: 1px solid rgba(56,189,248,0.35);
+    border: 1px solid rgba(120, 190, 255, 0.25);
+    border-radius: 22px;
 
     background:
-        linear-gradient(
-            135deg,
-            rgba(2,6,23,0.96),
-            rgba(15,23,42,0.92),
-            rgba(9,20,35,0.96)
-        );
+        radial-gradient(
+            ellipse at 75% 20%,
+            var(--ad-glow),
+            transparent 48%
+        ),
+        linear-gradient(115deg, #07111f, #10152c 55%, #090d1a);
 
     box-shadow:
-        0 15px 45px rgba(0,0,0,0.35),
-        0 0 25px rgba(56,189,248,0.10),
-        inset 0 0 35px rgba(56,189,248,0.025);
+        0 18px 55px rgba(0, 0, 0, 0.35),
+        0 0 35px var(--ad-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
+    color: #fff;
     transition:
-        transform .35s ease,
-        box-shadow .35s ease,
-        border-color .35s ease;
+        border-color 0.5s ease,
+        box-shadow 0.5s ease;
 }
 
+/* Background image */
 
-/* =========================================================
-        BACKGROUND GLOW
-========================================================= */
-
-.banner-slider::before {
-
-    content: "";
-
+.banner-backdrop {
     position: absolute;
+    z-index: -3;
+    inset: 0;
 
-    width: 280px;
-    height: 280px;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(4, 9, 20, 0.97) 0%,
+            rgba(4, 9, 20, 0.88) 38%,
+            rgba(4, 9, 20, 0.36) 100%
+        ),
+        var(--banner-image);
 
-    top: -150px;
-    right: -90px;
+    background-position: center, center;
+    background-size: cover;
+    transform: scale(1.04);
 
-    border-radius: 50%;
+    opacity: 0.82;
+    transition:
+        opacity 0.65s ease,
+        transform 5s ease;
+}
 
-    background:
-        rgba(56,189,248,0.13);
+.banner-slider.is-changing .banner-backdrop {
+    opacity: 0.35;
+    transform: scale(1.09);
+}
 
-    filter: blur(65px);
+/* Dark cinematic overlay */
 
+.banner-vignette {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
     pointer-events: none;
-
-    animation:
-        bannerGlow 6s ease-in-out infinite alternate;
-}
-
-
-.banner-slider::after {
-
-    content: "";
-
-    position: absolute;
-
-    width: 220px;
-    height: 220px;
-
-    bottom: -150px;
-    left: -70px;
-
-    border-radius: 50%;
-
-    background:
-        rgba(99,102,241,0.12);
-
-    filter: blur(65px);
-
-    pointer-events: none;
-
-    animation:
-        bannerGlow2 8s ease-in-out infinite alternate;
-}
-
-
-@keyframes bannerGlow {
-
-    from {
-        transform: scale(0.9);
-        opacity: .5;
-    }
-
-    to {
-        transform: scale(1.25);
-        opacity: 1;
-    }
-
-}
-
-
-@keyframes bannerGlow2 {
-
-    from {
-        transform: scale(1);
-        opacity: .4;
-    }
-
-    to {
-        transform: scale(1.3);
-        opacity: .9;
-    }
-
-}
-
-
-/* =========================================================
-        MOVING LIGHT
-========================================================= */
-
-.banner-content {
-
-    position: relative;
-
-    z-index: 2;
-
-    flex: 1;
-
-    text-align: center;
-
-    padding: 38px 45px;
-}
-
-
-.banner-content::before {
-
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: -100%;
-
-    width: 70%;
-    height: 100%;
 
     background:
         linear-gradient(
-            90deg,
+            0deg,
+            rgba(2, 6, 16, 0.65),
+            transparent 42%
+        ),
+        radial-gradient(
+            circle at 80% 50%,
+            transparent 0%,
+            rgba(2, 5, 15, 0.35) 100%
+        );
+}
+
+/* Subtle texture */
+
+.banner-noise {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.13;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
             transparent,
-            rgba(255,255,255,0.045),
-            transparent
+            transparent 3px,
+            rgba(255,255,255,0.045) 4px
         );
 
-    transform: skewX(-20deg);
+    mix-blend-mode: overlay;
+}
+
+/* Light sweep */
+
+.banner-slider::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: -70%;
+    left: -45%;
+
+    width: 30%;
+    height: 240%;
 
     pointer-events: none;
 
-    animation:
-        bannerLight 7s linear infinite;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.075),
+        transparent
+    );
+
+    transform: rotate(22deg);
+    animation: bannerLightSweep 9s ease-in-out infinite;
 }
 
-
-@keyframes bannerLight {
-
-    0% {
-        left: -100%;
-    }
-
-    45% {
-        left: 130%;
+@keyframes bannerLightSweep {
+    0%, 65% {
+        left: -45%;
     }
 
     100% {
-        left: 130%;
+        left: 135%;
     }
-
 }
 
-
-/* =========================================================
-        TITLE
-========================================================= */
-
-.banner-content h2 {
-
-    position: relative;
-
-    margin:
-        0 0 14px;
-
-    font-size:
-        clamp(24px, 3vw, 32px);
-
-    font-weight:
-        900;
-
-    letter-spacing:
-        1px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #38bdf8,
-            #22d3ee,
-            #818cf8
-        );
-
-    -webkit-background-clip:
-        text;
-
-    background-clip:
-        text;
-
-    color:
-        transparent;
-
-    text-shadow:
-        0 0 25px
-        rgba(56,189,248,0.12);
-
-}
-
-
-/* =========================================================
-        DESCRIPTION
-========================================================= */
-
-.banner-content p {
-
-    position: relative;
-
-    color:
-        #cbd5e1;
-
-    font-size:
-        16px;
-
-    line-height:
-        1.9;
-
-    margin:
-        0 auto 24px;
-
-    max-width:
-        720px;
-
-}
-
-
-/* =========================================================
-        BUTTON
-========================================================= */
-
-.banner-content a {
-
-    position:
-        relative;
-
-    display:
-        inline-flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    gap:
-        8px;
-
-    padding:
-        12px 28px;
-
-    border-radius:
-        12px;
-
-    color:
-        #e0f2fe;
-
-    text-decoration:
-        none;
-
-    font-weight:
-        800;
-
-    letter-spacing:
-        .3px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #0284c7,
-            #2563eb
-        );
-
-    border:
-        1px solid
-        rgba(125,211,252,0.35);
-
-    box-shadow:
-        0 8px 25px
-        rgba(37,99,235,0.22);
-
-    overflow:
-        hidden;
-
-    transition:
-        transform .3s ease,
-        box-shadow .3s ease,
-        filter .3s ease;
-}
-
-
-.banner-content a::before {
-
-    content:
-        "";
-
-    position:
-        absolute;
-
-    top:
-        0;
-
-    left:
-        -120%;
-
-    width:
-        70%;
-
-    height:
-        100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(255,255,255,0.28),
-            transparent
-        );
-
-    transform:
-        skewX(-20deg);
-
-    transition:
-        left .55s ease;
-}
-
-
-.banner-content a:hover {
-
-    transform:
-        translateY(-3px)
-        scale(1.04);
-
-    box-shadow:
-        0 12px 35px
-        rgba(37,99,235,0.40);
-
-    filter:
-        brightness(1.1);
-}
-
-
-.banner-content a:hover::before {
-
-    left:
-        140%;
-}
-
-
-/* =========================================================
-        ARROWS
-========================================================= */
-
-.banner-btn {
-
-    position:
-        relative;
-
-    z-index:
-        5;
-
-    width:
-        68px;
-
-    height:
-        100%;
-
-    min-height:
-        190px;
-
-    border:
-        none;
-
-    background:
-        rgba(255,255,255,0.015);
-
-    color:
-        #38bdf8;
-
-    font-size:
-        30px;
-
-    cursor:
-        pointer;
-
-    transition:
-        background .3s ease,
-        color .3s ease,
-        box-shadow .3s ease,
-        transform .3s ease;
-}
-
-
-.banner-btn:hover {
-
-    background:
-        rgba(56,189,248,0.08);
-
-    color:
-        #ffffff;
-
-    box-shadow:
-        inset 0 0 25px
-        rgba(56,189,248,0.06);
-
-}
-
-
-.banner-btn:active {
-
-    transform:
-        scale(.92);
-
-}
-
-
-/* =========================================================
-        INDICATORS
-========================================================= */
-
-.banner-indicators {
-
-    position:
-        relative;
-
-    z-index:
-        3;
-
-    display:
-        flex;
-
-    justify-content:
-        center;
-
-    align-items:
-        center;
-
-    gap:
-        9px;
-
-    margin-top:
-        22px;
-}
-
-
-.dot {
-
-    width:
-        8px;
-
-    height:
-        8px;
-
-    border-radius:
-        50%;
-
-    background:
-        #334155;
-
-    border:
-        1px solid
-        rgba(255,255,255,0.08);
-
-    transition:
-        transform .3s ease,
-        background .3s ease,
-        box-shadow .3s ease;
-}
-
-
-.dot.active {
-
-    width:
-        24px;
-
-    border-radius:
-        20px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #38bdf8,
-            #6366f1
-        );
-
-    box-shadow:
-        0 0 12px
-        rgba(56,189,248,0.55);
-
-    transform:
-        scale(1.05);
-}
-
-
-/* =========================================================
-        HOVER
-========================================================= */
-
-.banner-slider:hover {
-
-    transform:
-        translateY(-4px);
-
-    border-color:
-        rgba(56,189,248,0.55);
-
-    box-shadow:
-        0 20px 60px
-        rgba(0,0,0,0.42),
-
-        0 0 35px
-        rgba(56,189,248,0.14),
-
-        inset 0 0 40px
-        rgba(56,189,248,0.035);
-}
-
-
-/* =========================================================
-        MOBILE
-========================================================= */
-
-@media (max-width: 768px) {
-
-    .banner-slider {
-
-        width:
-            94%;
-
-        min-height:
-            auto;
-
-        flex-direction:
-            column;
-
-        border-radius:
-            20px;
-
-    }
-
-
-    .banner-content {
-
-        width:
-            100%;
-
-        box-sizing:
-            border-box;
-
-        padding:
-            30px 20px;
-    }
-
-
-    .banner-content h2 {
-
-        font-size:
-            24px;
-
-    }
-
-
-    .banner-content p {
-
-        font-size:
-            14px;
-
-    }
-
-
-    .banner-btn {
-
-        width:
-            100%;
-
-        height:
-            48px;
-
-        min-height:
-            48px;
-
-        font-size:
-            25px;
-
-    }
-
-
-    .banner-btn.prev {
-
-        order:
-            2;
-
-    }
-
-
-    .banner-btn.next {
-
-        order:
-            3;
-
-    }
-
-
-    .banner-content {
-
-        order:
-            1;
-
-    }
-
-}
-
-
-/* =========================================================
-        REDUCED MOTION
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .banner-slider::before,
-    .banner-slider::after,
-    .banner-content::before {
-
-        animation:
-            none;
-
-    }
-
-}
-
-/* =========================================================
-        XLAND BANNER SLIDE ANIMATION 4.2
-========================================================= */
+/* Content */
 
 .banner-content {
     position: relative;
-    overflow: hidden;
+    z-index: 2;
+    min-width: 0;
+    min-height: 215px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 7px 12px;
 }
 
+/* Top row */
 
-/* حالت خروج */
-
-.banner-content.slide-out-left {
-    animation: bannerOutLeft 0.35s ease forwards;
+.banner-topline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.banner-content.slide-out-right {
-    animation: bannerOutRight 0.35s ease forwards;
+.banner-featured {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 12px;
+    border: 1px solid var(--ad-color);
+    border-radius: 999px;
+
+    color: var(--ad-color);
+    background: rgba(4, 12, 28, 0.55);
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+
+    box-shadow: 0 0 15px var(--ad-glow);
+    backdrop-filter: blur(12px);
 }
 
-
-/* حالت ورود */
-
-.banner-content.slide-in-left {
-    animation: bannerInLeft 0.45s ease forwards;
+.banner-counter {
+    color: rgba(255,255,255,0.68);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    font-variant-numeric: tabular-nums;
 }
 
-.banner-content.slide-in-right {
-    animation: bannerInRight 0.45s ease forwards;
+.banner-pause {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 50%;
+
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+    backdrop-filter: blur(10px);
 }
 
+.banner-pause:hover {
+    color: var(--ad-color);
+    border-color: var(--ad-color);
+    box-shadow: 0 0 16px var(--ad-glow);
+    transform: scale(1.08);
+}
 
-/* خروج به چپ */
+/* Main copy */
 
-@keyframes bannerOutLeft {
+.banner-copy {
+    max-width: 650px;
+}
 
+.banner-eyebrow {
+    margin-bottom: 9px;
+
+    color: var(--ad-color);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+}
+
+.banner-content h2 {
+    margin: 0 0 10px;
+
+    color: #fff;
+    font-size: clamp(25px, 4vw, 39px);
+    font-weight: 950;
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+
+    text-shadow: 0 4px 25px rgba(0,0,0,0.45);
+}
+
+.banner-content p {
+    max-width: 550px;
+    margin: 0 0 17px;
+
+    color: rgba(238,245,255,0.84);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Main CTA */
+
+.banner-content a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    min-height: 40px;
+    padding: 0 18px;
+
+    border: 1px solid var(--ad-color);
+    border-radius: 9px;
+
+    color: #06101c;
+    background: var(--ad-color);
+
+    font-size: 12px;
+    font-weight: 900;
+    text-decoration: none;
+
+    box-shadow: 0 5px 22px var(--ad-glow);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.banner-content a:hover {
+    color: #fff;
+    background: transparent;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 28px var(--ad-glow);
+}
+
+.banner-link-arrow {
+    font-size: 16px;
+    transition: transform 0.25s ease;
+}
+
+.banner-content a:hover .banner-link-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* Bottom row */
+
+.banner-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.banner-indicators {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.banner-indicators .dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.35);
+    cursor: pointer;
+
+    transition:
+        width 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.banner-indicators .dot.active {
+    width: 24px;
+    border-radius: 99px;
+    background: var(--ad-color);
+    box-shadow: 0 0 12px var(--ad-glow);
+}
+
+.banner-indicators .dot:hover {
+    background: var(--ad-color);
+}
+
+.banner-caption {
+    color: rgba(255,255,255,0.52);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+/* Navigation buttons */
+
+.banner-btn {
+    position: relative;
+    z-index: 3;
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+
+    color: #fff;
+    background: rgba(8, 16, 32, 0.65);
+
+    font-size: 15px;
+    cursor: pointer;
+
+    backdrop-filter: blur(12px);
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.banner-btn:hover {
+    color: #07111e;
+    background: var(--ad-color);
+    border-color: var(--ad-color);
+    transform: scale(1.1);
+}
+
+/* Progress */
+
+.banner-progress-track {
+    position: absolute;
+    z-index: 4;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: rgba(255,255,255,0.13);
+}
+
+.banner-progress-bar {
+    width: 0%;
+    height: 100%;
+
+    background: var(--ad-color);
+    box-shadow: 0 0 12px var(--ad-color);
+
+    transition: width 0.06s linear;
+}
+
+/* Text transitions */
+
+.banner-content.is-exiting .banner-copy {
+    animation: bannerTextOut 0.25s ease both;
+}
+
+.banner-content.is-entering .banner-copy {
+    animation: bannerTextIn 0.48s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes bannerTextOut {
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(5px);
+    }
+}
+
+@keyframes bannerTextIn {
     from {
-        opacity: 1;
-        transform: translateX(0);
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(5px);
     }
 
     to {
-        opacity: 0;
-        transform: translateX(-80px);
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .banner-slider {
+        grid-template-columns: 38px minmax(0, 1fr) 38px;
+        gap: 5px;
+
+        width: calc(100% - 20px);
+        min-height: 270px;
+        margin: 22px auto;
+        padding: 12px 7px;
+
+        border-radius: 17px;
     }
 
+    .banner-content {
+        min-height: 240px;
+        padding: 7px 5px;
+        gap: 12px;
+    }
+
+    .banner-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+    }
+
+    .banner-content h2 {
+        font-size: clamp(21px, 6vw, 30px);
+    }
+
+    .banner-content p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .banner-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.7px;
+    }
+
+    .banner-featured {
+        padding: 6px 8px;
+        font-size: 8px;
+    }
+
+    .banner-counter {
+        font-size: 9px;
+    }
+
+    .banner-caption {
+        font-size: 7px;
+        letter-spacing: 0.8px;
+    }
+
+    .banner-backdrop {
+        background-position: center, 58% center;
+    }
+}
+
+@media (max-width: 380px) {
+    .banner-slider {
+        grid-template-columns: 30px minmax(0, 1fr) 30px;
+    }
+
+    .banner-btn {
+        width: 29px;
+        height: 29px;
+    }
+
+    .banner-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-slider *,
+    .banner-slider::before {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 
-/* خروج به راست */
+/* ================================================
+   XLAND ADS 3.0 - IMAGE FALLBACK
+================================================ */
 
-@keyframes bannerOutRight {
+.banner-slider {
+    background-color: #081426;
+}
 
-    from {
-        opacity: 1;
-        transform: translateX(0);
-    }
+.banner-backdrop {
+    background-color: #101a35;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
 
-    to {
-        opacity: 0;
-        transform: translateX(80px);
-    }
+.banner-slider.banner-image-fallback {
+    background:
+        radial-gradient(
+            ellipse at 80% 30%,
+            var(--ad-glow),
+            transparent 55%
+        ),
+        linear-gradient(
+            120deg,
+            #07111f,
+            #151a38,
+            #090d1a
+        );
+}
 
+.banner-slider.banner-image-fallback .banner-backdrop {
+    opacity: 0.15;
 }
 
 
-/* ورود از راست */
+/* =====================================================
+   XLAND ADS 3.0 - IMAGE FALLBACK & LOADING
+===================================================== */
 
-@keyframes bannerInRight {
-
-    from {
-        opacity: 0;
-        transform: translateX(80px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
+.banner-slider {
+    background-color: #081426;
 }
 
+.banner-backdrop {
+    background-color: #101a35;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
 
-/* ورود از چپ */
+.banner-slider.banner-image-loading .banner-backdrop {
+    opacity: 0.25;
+}
 
-@keyframes bannerInLeft {
+.banner-slider.banner-image-fallback {
+    background:
+        radial-gradient(
+            ellipse at 80% 30%,
+            var(--ad-glow),
+            transparent 55%
+        ),
+        linear-gradient(
+            120deg,
+            #07111f,
+            #151a38,
+            #090d1a
+        );
+}
 
-    from {
-        opacity: 0;
-        transform: translateX(-80px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
+.banner-slider.banner-image-fallback .banner-backdrop {
+    opacity: 0;
 }

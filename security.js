@@ -1,5 +1,5 @@
 // ===============================
-// XLAND Security v6.2
+// XLAND Security v7.0
 // Frontend Security + Video Security
 // ===============================
 

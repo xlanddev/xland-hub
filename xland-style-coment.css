@@ -1,0 +1,852 @@
+
+/* =========================================================
+   X L A N D  C O M M U N I T Y  4.0
+   NEXUS EDITION
+   ULTRA CINEMATIC / CYBER / GLASS / NEON
+========================================================= */
+
+.xland-community {
+    --nexus-cyan: #16d9d2;
+    --nexus-green: #39ff88;
+    --nexus-blue: #718cff;
+    --nexus-purple: #a855f7;
+    --nexus-text: #f2fbff;
+    --nexus-muted: #91a8bb;
+
+    position: relative;
+    isolation: isolate;
+    padding: 65px 0 100px;
+}
+
+/* =========================================================
+   GLOBAL AMBIENT LIGHT
+========================================================= */
+
+.xland-community::before,
+.xland-community::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .13;
+}
+
+.xland-community::before {
+    width: 300px;
+    height: 300px;
+    top: 120px;
+    left: -130px;
+    background: var(--nexus-cyan);
+    animation: nexusAmbient 12s ease-in-out infinite alternate;
+}
+
+.xland-community::after {
+    width: 320px;
+    height: 320px;
+    top: 550px;
+    right: -140px;
+    background: var(--nexus-purple);
+    animation: nexusAmbient 15s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes nexusAmbient {
+    from { transform: translate(0, 0) scale(.85); }
+    to { transform: translate(45px, 35px) scale(1.2); }
+}
+
+/* =========================================================
+   HERO / NEXUS HEADER
+========================================================= */
+
+.community-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: 78px 25px 55px;
+    margin-bottom: 38px;
+
+    text-align: center;
+
+    border: 1px solid rgba(22,217,210,.24);
+    border-radius: 32px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% -15%,
+            rgba(22,217,210,.22),
+            transparent 58%
+        ),
+        radial-gradient(
+            circle at 5% 100%,
+            rgba(113,140,255,.18),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 100% 70%,
+            rgba(168,85,247,.13),
+            transparent 42%
+        ),
+        linear-gradient(
+            145deg,
+            #0b1928,
+            #050b16 65%,
+            #081321
+        );
+
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.42),
+        inset 0 1px 0 rgba(255,255,255,.09),
+        0 0 50px rgba(22,217,210,.055);
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    animation: nexusHeroIn .9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes nexusHeroIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Grid background */
+
+.community-header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(22,217,210,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(22,217,210,.045) 1px, transparent 1px);
+
+    background-size: 38px 38px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        rgba(0,0,0,.9),
+        transparent 90%
+    );
+
+    pointer-events: none;
+}
+
+/* Moving scan light */
+
+.community-header::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    top: -100%;
+    left: -60%;
+
+    width: 45%;
+    height: 300%;
+
+    transform: rotate(25deg);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.045),
+        transparent
+    );
+
+    animation: nexusScan 9s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes nexusScan {
+    0%, 65% { left: -60%; }
+    100% { left: 150%; }
+}
+
+/* =========================================================
+   FLOATING ORB DECORATIONS
+========================================================= */
+
+.community-header {
+    --nexus-orb-size: 190px;
+}
+
+.community-header .community-kicker {
+    position: relative;
+    z-index: 2;
+}
+
+.community-header .community-divider {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================================
+   STATUS KICKER
+========================================================= */
+
+.community-kicker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 11px;
+
+    padding: 10px 18px;
+    margin-bottom: 30px;
+
+    border: 1px solid rgba(22,217,210,.30);
+    border-radius: 50px;
+
+    background: rgba(22,217,210,.075);
+
+    color: #6ffcf3;
+
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: 2px;
+
+    box-shadow:
+        0 0 25px rgba(22,217,210,.08),
+        inset 0 0 15px rgba(22,217,210,.035);
+}
+
+.community-live-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--nexus-green);
+
+    box-shadow:
+        0 0 8px var(--nexus-green),
+        0 0 20px rgba(57,255,136,.8);
+
+    animation: nexusLive 1.5s ease-in-out infinite;
+}
+
+@keyframes nexusLive {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: .35;
+        transform: scale(.72);
+    }
+}
+
+.community-version {
+    padding: 5px 10px;
+
+    border: 1px solid rgba(57,255,136,.25);
+    border-radius: 30px;
+
+    background: rgba(57,255,136,.09);
+
+    color: #65ffab;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   ULTRA TITLE
+========================================================= */
+
+.community-title {
+    position: relative;
+    z-index: 2;
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: clamp(36px, 7vw, 76px);
+    font-weight: 1000;
+    line-height: 1.25;
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 5px 30px rgba(0,0,0,.5),
+        0 0 45px rgba(22,217,210,.12);
+}
+
+.community-title span {
+    display: block;
+    margin-top: 8px;
+
+    background: linear-gradient(
+        100deg,
+        #16d9d2 0%,
+        #39ff88 25%,
+        #718cff 55%,
+        #c084fc 75%,
+        #16d9d2 100%
+    );
+
+    background-size: 300% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 0 18px rgba(22,217,210,.18));
+
+    animation: nexusTitle 7s linear infinite;
+}
+
+@keyframes nexusTitle {
+    to { background-position: 300% center; }
+}
+
+/* =========================================================
+   SUBTITLE
+========================================================= */
+
+.community-subtitle {
+    position: relative;
+    z-index: 2;
+
+    max-width: 690px;
+
+    margin: 24px auto 0;
+
+    color: rgba(225,240,250,.78);
+
+    font-size: 15px;
+    line-height: 2.3;
+}
+
+/* =========================================================
+   FEATURE PILLS
+========================================================= */
+
+.community-features {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.community-features span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 17px;
+
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 14px;
+
+    background: rgba(255,255,255,.045);
+
+    color: #e2f3fa;
+
+    font-size: 12px;
+    font-weight: 750;
+
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+
+    transition: .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.community-features span:hover {
+    transform: translateY(-6px);
+
+    border-color: rgba(22,217,210,.48);
+
+    background: rgba(22,217,210,.105);
+
+    color: #fff;
+
+    box-shadow:
+        0 12px 30px rgba(22,217,210,.12),
+        inset 0 0 20px rgba(22,217,210,.05);
+}
+
+/* =========================================================
+   NEON DIVIDER
+========================================================= */
+
+.community-divider {
+    width: min(260px, 70%);
+    height: 2px;
+
+    margin: 43px auto 0;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #16d9d2,
+        #39ff88,
+        #718cff,
+        transparent
+    );
+
+    box-shadow:
+        0 0 12px rgba(22,217,210,.5),
+        0 0 30px rgba(22,217,210,.15);
+}
+
+/* =========================================================
+   SEARCH / DISCOVERY
+========================================================= */
+
+.xland-community #search {
+    display: block;
+
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto 34px;
+    padding: 19px 23px;
+
+    border: 1px solid rgba(22,217,210,.20);
+    border-radius: 17px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(12,28,44,.95),
+            rgba(5,13,25,.98)
+        );
+
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.22),
+        inset 0 1px 0 rgba(255,255,255,.04);
+
+    transition: .3s ease;
+}
+
+.xland-community #search:focus {
+    border-color: var(--nexus-cyan);
+
+    box-shadow:
+        0 0 0 4px rgba(22,217,210,.07),
+        0 0 35px rgba(22,217,210,.12);
+    transform: translateY(-2px);
+}
+
+.xland-community #search::placeholder {
+    color: rgba(200,220,235,.45);
+}
+
+/* =========================================================
+   COMMENT COMPOSER
+========================================================= */
+
+html body .container.xland-community .comment-box {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: 30px;
+
+    border: 1px solid rgba(22,217,210,.24);
+    border-radius: 25px;
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(22,217,210,.12),
+            transparent 42%
+        ),
+        radial-gradient(
+            circle at 0% 100%,
+            rgba(113,140,255,.10),
+            transparent 40%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(12,27,44,.98),
+            rgba(5,12,23,.99)
+        );
+
+    box-shadow:
+        0 25px 65px rgba(0,0,0,.30),
+        inset 0 1px 0 rgba(255,255,255,.06);
+
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+html body .container.xland-community .comment-box:hover {
+    border-color: rgba(22,217,210,.42);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.35),
+        0 0 35px rgba(22,217,210,.07),
+        inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* Composer header */
+
+.xland-community .comment-header {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    margin-bottom: 24px;
+}
+
+.xland-community .comment-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+
+    border: 1px solid rgba(22,217,210,.35);
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(22,217,210,.18),
+            rgba(113,140,255,.12)
+        );
+
+    font-size: 25px;
+
+    box-shadow:
+        0 0 25px rgba(22,217,210,.10),
+        inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+.xland-community .comment-header h2 {
+    margin: 0 0 7px;
+
+    color: #fff;
+
+    font-size: 21px;
+    font-weight: 950;
+}
+
+.xland-community .comment-header p {
+    margin: 0;
+
+    color: var(--nexus-muted);
+
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* Text area */
+
+html body .container.xland-community .comment-box textarea {
+    display: block;
+
+    width: 100%;
+    min-height: 160px;
+
+    padding: 19px;
+
+    resize: vertical;
+
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 17px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(3,10,20,.92),
+            rgba(8,17,30,.96)
+        );
+
+    color: #f5fbff;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 2.1;
+
+    box-shadow: inset 0 5px 18px rgba(0,0,0,.15);
+
+    transition: .3s ease;
+}
+
+html body .container.xland-community .comment-box textarea:focus {
+    border-color: rgba(22,217,210,.7);
+
+    box-shadow:
+        0 0 0 4px rgba(22,217,210,.075),
+        0 0 28px rgba(22,217,210,.08),
+        inset 0 5px 18px rgba(0,0,0,.15);
+}
+
+.xland-community .comment-box textarea::placeholder {
+    color: rgba(200,220,235,.40);
+}
+
+/* =========================================================
+   COMPOSER FOOTER
+========================================================= */
+
+.xland-community .comment-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+.xland-community #commentCounter {
+    padding: 8px 12px;
+
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+
+    background: rgba(255,255,255,.035);
+
+    color: #a9c1d0;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   SEND BUTTON
+========================================================= */
+
+.xland-community .comment-footer button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 15px 26px;
+
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 14px;
+
+    background: linear-gradient(
+        110deg,
+        #16d9d2,
+        #39ff88
+    );
+
+    color: #03131b;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 1000;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 28px rgba(22,217,210,.20),
+        inset 0 1px 0 rgba(255,255,255,.45);
+
+    transition: .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.xland-community .comment-footer button::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    top: -100%;
+    left: -50%;
+
+    width: 35%;
+    height: 300%;
+
+    transform: rotate(25deg);
+
+    background: rgba(255,255,255,.45);
+
+    transition: left .55s ease;
+}
+
+.xland-community .comment-footer button:hover::before {
+    left: 140%;
+}
+
+.xland-community .comment-footer button:hover {
+    transform: translateY(-4px) scale(1.015);
+
+    box-shadow:
+        0 15px 38px rgba(22,217,210,.30),
+        0 0 25px rgba(57,255,136,.12);
+}
+
+.xland-community .comment-footer button:active {
+    transform: scale(.97);
+}
+
+/* =========================================================
+   COMMENT RESULTS AREA
+========================================================= */
+
+.xland-community #comments {
+    display: grid;
+    gap: 17px;
+
+    margin-top: 35px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .xland-community {
+        padding-top: 30px;
+        padding-bottom: 60px;
+    }
+
+    .community-header {
+        padding: 52px 18px 38px;
+        border-radius: 24px;
+    }
+
+    .community-title {
+        font-size: clamp(34px, 8vw, 52px);
+    }
+
+    .community-subtitle {
+        font-size: 13px;
+    }
+
+    .community-features {
+        gap: 9px;
+    }
+
+    .community-features span {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    html body .container.xland-community .comment-box {
+        padding: 21px;
+        border-radius: 20px;
+    }
+
+    .xland-community .comment-header h2 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .community-header {
+        padding: 40px 14px 30px;
+    }
+
+    .community-kicker {
+        gap: 7px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .community-title {
+        font-size: 34px;
+    }
+
+    .community-subtitle {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    .community-features {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .community-features span {
+        justify-content: center;
+    }
+
+    html body .container.xland-community .comment-box {
+        padding: 16px;
+    }
+
+    .xland-community .comment-header {
+        gap: 12px;
+    }
+
+    .xland-community .comment-icon {
+        width: 47px;
+        height: 47px;
+        border-radius: 14px;
+        font-size: 21px;
+    }
+
+    .xland-community .comment-header h2 {
+        font-size: 16px;
+    }
+
+    .xland-community .comment-header p {
+        font-size: 10px;
+    }
+
+    .xland-community .comment-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .xland-community .comment-footer button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .community-header,
+    .community-header::after,
+    .community-live-dot,
+    .community-title span,
+    .xland-community::before,
+    .xland-community::after {
+        animation: none !important;
+    }
+
+    .xland-community * {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

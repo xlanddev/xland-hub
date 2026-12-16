@@ -9,7 +9,7 @@
 ========================================================= */
 
 const XLAND_SUPPORT_CONFIG = {
-    version: "5.3",
+    version: "7.0",
 
     storageKey: "xland_support_tickets",
 
@@ -1251,3 +1251,74 @@ window.XlandSupport = {
 
     showToast
 };
+
+
+/* =========================================
+   XLAND SUPPORT 7.0 INTERACTIONS
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Reveal animations
+    const revealElements = document.querySelectorAll(
+        ".support-card, .quick-card, .faq-item, .stat-card"
+    );
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("support-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12 }
+        );
+
+        revealElements.forEach(element => {
+            element.classList.add("support-reveal");
+            observer.observe(element);
+        });
+    }
+
+    // Dynamic version label
+    document.querySelectorAll(".support-logo span").forEach(label => {
+        label.textContent = "Support Center 7.0";
+    });
+
+    document.querySelectorAll(".support-footer p").forEach(label => {
+        label.textContent =
+            "XLAND Support Center 7.0 — Next Generation Support Experience";
+    });
+
+});
+
+// Motion styles
+const supportMotionStyle = document.createElement("style");
+
+supportMotionStyle.textContent = `
+    .support-reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+            opacity .65s ease,
+            transform .65s ease;
+    }
+
+    .support-reveal.support-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .support-reveal {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+`;
+
+document.head.appendChild(supportMotionStyle);

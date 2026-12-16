@@ -1,0 +1,1935 @@
+
+/* =========================================
+   XLAND HUB 7.0 — NEW EXPERIENCE
+   OLD mode remains untouched
+========================================= */
+
+.xland-experience-switch {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px;
+    margin: 0 12px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 14px;
+    background: rgba(5,12,22,.75);
+    backdrop-filter: blur(16px);
+    flex-shrink: 0;
+}
+
+.xland-experience-switch button {
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #aab7c9;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.xland-experience-switch button:hover {
+    color: white;
+    background: rgba(255,255,255,.08);
+}
+
+.xland-experience-switch button.active {
+    color: #07130d;
+    background: linear-gradient(120deg,#39ff88,#16d9d2);
+    box-shadow: 0 0 20px rgba(57,255,136,.22);
+}
+
+/* =========================================
+   NEW MODE — GLOBAL ATMOSPHERE
+========================================= */
+
+body.xland-new-mode {
+    --new-green: #43ffad;
+    --new-cyan: #24dfff;
+    --new-purple: #a78bfa;
+    --new-bg: #050914;
+    --new-panel: rgba(12,22,40,.78);
+
+    background:
+        radial-gradient(ellipse at 10% 8%,rgba(35,120,255,.16),transparent 32%),
+        radial-gradient(ellipse at 90% 25%,rgba(140,65,255,.13),transparent 35%),
+        radial-gradient(ellipse at 50% 90%,rgba(20,255,170,.08),transparent 40%),
+        var(--new-bg) !important;
+
+    color: #f5f8ff;
+    background-attachment: fixed;
+}
+
+/* Subtle background grid */
+
+body.xland-new-mode::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(75,150,255,.12) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(75,150,255,.12) 1px,transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom,black,transparent 90%);
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+body.xland-new-mode .xland-navbar {
+    background: rgba(5,10,22,.78) !important;
+    border: 1px solid rgba(100,180,255,.17);
+    border-radius: 20px;
+    margin: 12px auto;
+    width: min(98%,1500px);
+    box-shadow:
+        0 15px 55px rgba(0,0,0,.35),
+        0 0 35px rgba(40,130,255,.07);
+    backdrop-filter: blur(24px);
+}
+
+body.xland-new-mode .xland-navbar-brand-title {
+    color: white;
+    text-shadow: 0 0 20px rgba(67,255,173,.35);
+}
+
+body.xland-new-mode .xland-nav-link {
+    border-radius: 11px;
+    transition: .25s ease;
+}
+
+body.xland-new-mode .xland-nav-link:hover {
+    color: var(--new-green);
+    background: rgba(67,255,173,.09);
+    box-shadow: 0 0 20px rgba(67,255,173,.08);
+}
+
+body.xland-new-mode .xland-dropdown-panel {
+    background: rgba(7,14,29,.96);
+    border: 1px solid rgba(80,160,255,.22);
+    box-shadow: 0 25px 70px rgba(0,0,0,.55);
+    backdrop-filter: blur(24px);
+}
+
+body.xland-new-mode .xland-navbar-ai {
+    border-radius: 13px;
+    box-shadow: 0 0 22px rgba(155,108,255,.17);
+}
+
+/* =========================================
+   HERO — CINEMATIC STYLE
+========================================= */
+
+body.xland-new-mode .xland-home-hero {
+    width: min(1400px,94%);
+    min-height: 540px;
+    margin: 45px auto 65px;
+    padding: 75px 45px;
+    border-radius: 34px;
+    border: 1px solid rgba(100,180,255,.22);
+
+    background:
+        radial-gradient(ellipse at 15% 20%,rgba(35,125,255,.28),transparent 38%),
+        radial-gradient(ellipse at 85% 25%,rgba(155,90,255,.24),transparent 38%),
+        radial-gradient(ellipse at 50% 100%,rgba(40,255,170,.13),transparent 50%),
+        linear-gradient(135deg,#080f20,#0b1428 55%,#090d1b);
+
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.48),
+        inset 0 1px 0 rgba(255,255,255,.10);
+}
+
+body.xland-new-mode .xland-home-hero .hero-grid {
+    opacity: .3;
+    background-size: 38px 38px;
+}
+
+body.xland-new-mode .xland-home-hero .hero-content {
+    max-width: 850px;
+}
+
+body.xland-new-mode .xland-home-hero .hero-badge {
+    padding: 11px 19px;
+    border-radius: 30px;
+    letter-spacing: 2px;
+    box-shadow: 0 0 28px rgba(67,255,173,.15);
+}
+
+body.xland-new-mode .xland-home-hero .hero-content h1 {
+    font-size: clamp(42px,7vw,82px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    text-shadow: 0 12px 45px rgba(0,0,0,.4);
+}
+
+body.xland-new-mode .xland-home-hero .hero-content > p {
+    max-width: 620px;
+    font-size: 17px;
+    line-height: 2;
+}
+
+body.xland-new-mode .xland-home-hero .hero-btn {
+    padding: 15px 23px;
+    border-radius: 14px;
+    transition: .3s ease;
+}
+
+body.xland-new-mode .xland-home-hero .hero-btn:hover {
+    transform: translateY(-5px) scale(1.025);
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat {
+    border-radius: 17px;
+    padding: 17px 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+/* =========================================
+   AI COPILOT
+========================================= */
+
+body.xland-new-mode .xland-ai-copilot {
+    width: min(1200px,94%);
+    margin: 55px auto;
+    padding: 32px;
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 0 0,rgba(155,108,255,.16),transparent 45%),
+        linear-gradient(145deg,rgba(17,25,49,.92),rgba(7,15,29,.95));
+    border: 1px solid rgba(155,108,255,.27);
+    box-shadow: 0 25px 75px rgba(0,0,0,.3);
+}
+
+body.xland-new-mode .copilot-search-box {
+    border-radius: 17px;
+    background: rgba(3,10,22,.7);
+    padding: 8px;
+}
+
+body.xland-new-mode .copilot-search-box input {
+    background: transparent;
+}
+
+body.xland-new-mode .copilot-search-box button {
+    border-radius: 12px;
+}
+
+body.xland-new-mode .copilot-suggestion {
+    border-radius: 12px;
+    padding: 11px 16px;
+}
+
+/* =========================================
+   ASK XLAND
+========================================= */
+
+body.xland-new-mode .ask-xland {
+    width: min(1200px,94%);
+    margin: 55px auto;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(36,223,255,.22);
+    box-shadow: 0 25px 70px rgba(0,0,0,.3);
+    background:
+        radial-gradient(ellipse at 100% 0,rgba(36,223,255,.12),transparent 40%),
+        linear-gradient(145deg,#10192d,#080f1e);
+}
+
+/* =========================================
+   BANNER
+========================================= */
+
+body.xland-new-mode .banner-slider {
+    width: min(1200px,94%);
+    margin: 55px auto;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(36,223,255,.25);
+    box-shadow: 0 20px 65px rgba(0,0,0,.35);
+}
+
+body.xland-new-mode .banner-btn {
+    border-radius: 13px;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+body.xland-new-mode .container {
+    width: min(1200px,94%);
+    margin: 65px auto;
+    padding: 35px;
+    border-radius: 28px;
+    background: rgba(10,19,35,.66);
+    border: 1px solid rgba(255,255,255,.09);
+    box-shadow: 0 25px 70px rgba(0,0,0,.24);
+    backdrop-filter: blur(18px);
+}
+
+body.xland-new-mode .container > h1 {
+    font-size: clamp(30px,5vw,46px);
+    background: linear-gradient(90deg,#fff,#43ffad,#24dfff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.xland-new-mode .container .subtitle {
+    color: #a9bad2;
+}
+
+body.xland-new-mode .container #search,
+body.xland-new-mode .container textarea {
+    border-radius: 14px;
+    background: rgba(4,12,25,.8);
+    border: 1px solid rgba(80,150,255,.22);
+    color: white;
+}
+
+body.xland-new-mode .container .comment-box {
+    border-radius: 22px;
+    background: linear-gradient(145deg,rgba(20,39,52,.9),rgba(8,17,31,.95));
+    border: 1px solid rgba(67,255,173,.2);
+}
+
+body.xland-new-mode .container .comment-box button {
+    border-radius: 12px;
+}
+
+/* =========================================
+   PROJECT SHOWCASE
+========================================= */
+
+body.xland-new-mode .xland-projects {
+    width: min(1350px,94%);
+    margin: 65px auto;
+    padding: 48px;
+    border-radius: 32px;
+    background:
+        radial-gradient(ellipse at 10% 0,rgba(36,223,255,.12),transparent 40%),
+        radial-gradient(ellipse at 90% 100%,rgba(155,108,255,.12),transparent 40%),
+        linear-gradient(145deg,#0b1528,#080d19);
+    border: 1px solid rgba(100,170,255,.18);
+    box-shadow: 0 30px 85px rgba(0,0,0,.35);
+}
+
+body.xland-new-mode .projects-title {
+    font-size: clamp(28px,4vw,42px);
+}
+
+body.xland-new-mode .projects-grid {
+    gap: 25px;
+}
+
+body.xland-new-mode .project-card {
+    border-radius: 24px;
+    min-height: 280px;
+    padding: 30px;
+    background: linear-gradient(145deg,rgba(23,39,64,.95),rgba(7,15,29,.97));
+    border: 1px solid rgba(255,255,255,.11);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+body.xland-new-mode .project-card:hover {
+    transform: translateY(-12px) scale(1.015);
+}
+
+body.xland-new-mode .project-icon {
+    border-radius: 19px;
+    width: 70px;
+    height: 70px;
+}
+
+/* =========================================
+   STATUS / UPDATE / INSTALL BANNERS
+========================================= */
+
+body.xland-new-mode .status-banner,
+body.xland-new-mode .update-banner,
+body.xland-new-mode #installBanner {
+    border-radius: 17px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+/* =========================================
+   MOBILE DRAWER
+========================================= */
+
+body.xland-new-mode .xland-mobile-panel {
+    background: rgba(5,12,25,.97);
+    border-left: 1px solid rgba(67,255,173,.2);
+    backdrop-filter: blur(24px);
+}
+
+body.xland-new-mode .xland-mobile-link {
+    border-radius: 12px;
+    transition: .25s ease;
+}
+
+body.xland-new-mode .xland-mobile-link:hover {
+    background: rgba(67,255,173,.1);
+    color: #43ffad;
+}
+
+/* =========================================
+   GLOBAL POLISH
+========================================= */
+
+body.xland-new-mode a,
+body.xland-new-mode button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.xland-new-mode .project-card,
+body.xland-new-mode .xland-home-hero,
+body.xland-new-mode .xland-ai-copilot,
+body.xland-new-mode .ask-xland,
+body.xland-new-mode .xland-projects {
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+@media (max-width: 950px) {
+    body.xland-new-mode .xland-navbar {
+        width: 96%;
+    }
+
+    body.xland-new-mode .xland-home-hero {
+        padding: 55px 25px;
+        min-height: auto;
+    }
+
+    body.xland-new-mode .xland-projects {
+        padding: 28px 20px;
+    }
+
+    body.xland-new-mode .container {
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .xland-experience-switch {
+        margin: 8px auto;
+        justify-content: center;
+    }
+
+    body.xland-new-mode .xland-home-hero {
+        margin: 25px auto 40px;
+        padding: 45px 20px;
+        border-radius: 23px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-content h1 {
+        font-size: 42px;
+    }
+
+    body.xland-new-mode .xland-ai-copilot {
+        padding: 20px 15px;
+    }
+
+    body.xland-new-mode .xland-projects {
+        border-radius: 23px;
+        padding: 25px 16px;
+    }
+
+    body.xland-new-mode .project-card {
+        border-radius: 19px;
+        padding: 23px;
+    }
+
+    body.xland-new-mode .container {
+        border-radius: 20px;
+        padding: 22px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.xland-new-mode *,
+    body.xland-new-mode *::before,
+    body.xland-new-mode *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =====================================================
+   XLAND HUB 7.0 — NEW HOMEPAGE ULTIMATE UPGRADE
+   OLD MODE: 100% UNTOUCHED
+===================================================== */
+
+/* ---------- NEW MODE ATMOSPHERE ---------- */
+
+body.xland-new-mode {
+    overflow-x: hidden;
+    background-color: #050914 !important;
+}
+
+body.xland-new-mode::before {
+    z-index: 0;
+    opacity: .16;
+    background-size: 48px 48px;
+}
+
+body.xland-new-mode > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- CINEMATIC HERO ---------- */
+
+body.xland-new-mode .xland-home-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 5%, rgba(37, 120, 255, .25), transparent 48%),
+        radial-gradient(ellipse at 10% 80%, rgba(40, 255, 170, .14), transparent 40%),
+        radial-gradient(ellipse at 90% 75%, rgba(155, 80, 255, .18), transparent 42%),
+        linear-gradient(145deg, #050b19, #0b1630 50%, #060a17) !important;
+}
+
+/* Animated light effects */
+
+body.xland-new-mode .xland-home-hero::before,
+body.xland-new-mode .xland-home-hero::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(2px);
+    z-index: -1;
+}
+
+body.xland-new-mode .xland-home-hero::before {
+    width: 430px;
+    height: 430px;
+    top: -180px;
+    right: -100px;
+    border: 1px solid rgba(36, 223, 255, .22);
+    box-shadow:
+        0 0 80px rgba(36, 223, 255, .12),
+        inset 0 0 80px rgba(36, 223, 255, .08);
+    animation: xland-orbit 15s linear infinite;
+}
+
+body.xland-new-mode .xland-home-hero::after {
+    width: 300px;
+    height: 300px;
+    bottom: -150px;
+    left: -80px;
+    background: rgba(67, 255, 173, .08);
+    filter: blur(70px);
+    animation: xland-glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes xland-orbit {
+    from { transform: rotate(0deg) scale(1); }
+    to { transform: rotate(360deg) scale(1.08); }
+}
+
+@keyframes xland-glow {
+    from { opacity: .4; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* Hero content */
+
+body.xland-new-mode .xland-home-hero .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    animation: xland-hero-enter 1s ease both;
+}
+
+@keyframes xland-hero-enter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* XLAND HUB badge */
+
+body.xland-new-mode .xland-home-hero .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #43ffad;
+    background: rgba(67, 255, 173, .08);
+    border: 1px solid rgba(67, 255, 173, .3);
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    box-shadow: 0 0 35px rgba(67, 255, 173, .12);
+}
+
+/* Main title */
+
+body.xland-new-mode .xland-home-hero .hero-content h1 {
+    font-size: clamp(48px, 9vw, 100px);
+    font-weight: 1000;
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin: 30px 0 20px;
+    color: white;
+    background: linear-gradient(
+        100deg,
+        #ffffff 5%,
+        #43ffad 38%,
+        #24dfff 65%,
+        #b99aff 95%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: xland-title-shine 7s linear infinite;
+    filter: drop-shadow(0 10px 30px rgba(36, 223, 255, .12));
+}
+
+@keyframes xland-title-shine {
+    to { background-position: 200% center; }
+}
+
+/* Hero description */
+
+body.xland-new-mode .xland-home-hero .hero-content > p {
+    max-width: 680px;
+    margin: 20px auto 30px;
+    color: #b8c8df;
+    font-size: clamp(15px, 2vw, 19px);
+    line-height: 2;
+}
+
+/* Hero buttons */
+
+body.xland-new-mode .xland-home-hero .hero-btn {
+    min-height: 54px;
+    padding: 15px 27px;
+    border-radius: 15px;
+    font-weight: 900;
+    letter-spacing: .3px;
+    border: 1px solid rgba(255,255,255,.15);
+    transition: .3s ease;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+body.xland-new-mode .xland-home-hero .hero-btn:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 45px rgba(36,223,255,.2);
+}
+
+/* ---------- FEATURE CARDS ---------- */
+
+body.xland-new-mode .xland-home-hero .hero-stats,
+body.xland-new-mode .xland-home-hero .hero-stat-grid {
+    margin-top: 50px;
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat {
+    background: rgba(12, 25, 47, .72);
+    border: 1px solid rgba(100, 180, 255, .17);
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    transition: .3s ease;
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat:hover {
+    transform: translateY(-7px);
+    border-color: rgba(67,255,173,.5);
+    box-shadow: 0 15px 40px rgba(67,255,173,.1);
+}
+
+/* ---------- PROJECT SECTION ---------- */
+
+body.xland-new-mode .xland-projects {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+body.xland-new-mode .xland-projects::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    right: -180px;
+    top: -180px;
+    background: rgba(36,223,255,.08);
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+body.xland-new-mode .projects-title {
+    font-weight: 1000;
+    letter-spacing: -1px;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(36,223,255,.12);
+}
+
+body.xland-new-mode .project-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+body.xland-new-mode .project-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255,255,255,.06) 50%,
+        transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform .7s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body.xland-new-mode .project-card:hover::before {
+    transform: translateX(120%);
+}
+
+body.xland-new-mode .project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(67,255,173,.4);
+    box-shadow:
+        0 25px 55px rgba(0,0,0,.4),
+        0 0 25px rgba(67,255,173,.08);
+}
+
+/* ---------- AI SECTIONS ---------- */
+
+body.xland-new-mode .xland-ai-copilot,
+body.xland-new-mode .ask-xland {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+body.xland-new-mode .xland-ai-copilot::after,
+body.xland-new-mode .ask-xland::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -120px;
+    bottom: -150px;
+    border-radius: 50%;
+    background: rgba(155,108,255,.12);
+    filter: blur(65px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ---------- MODERN SECTION SPACING ---------- */
+
+body.xland-new-mode main,
+body.xland-new-mode .main-content {
+    position: relative;
+}
+
+body.xland-new-mode .banner-slider,
+body.xland-new-mode .container,
+body.xland-new-mode .xland-projects {
+    scroll-margin-top: 100px;
+}
+
+/* ---------- BUTTON INTERACTION ---------- */
+
+body.xland-new-mode button,
+body.xland-new-mode .hero-btn {
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease,
+        border-color .25s ease;
+}
+
+body.xland-new-mode button:focus-visible,
+body.xland-new-mode a:focus-visible {
+    outline: 2px solid #43ffad;
+    outline-offset: 4px;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 768px) {
+    body.xland-new-mode .xland-home-hero {
+        min-height: 570px;
+        padding: 50px 20px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-content h1 {
+        font-size: clamp(43px, 12vw, 65px);
+        letter-spacing: -2px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-content > p {
+        font-size: 15px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-btn {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+        margin: 7px auto;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-stat {
+        padding: 14px;
+    }
+
+    body.xland-new-mode .xland-projects {
+        padding: 25px 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    body.xland-new-mode .xland-home-hero .hero-content h1 {
+        font-size: 40px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-badge {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    body.xland-new-mode .xland-home-hero *,
+    body.xland-new-mode .project-card,
+    body.xland-new-mode .xland-home-hero::before,
+    body.xland-new-mode .xland-home-hero::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =====================================================
+   XLAND HUB 7.0 — CINEMATIC NEW HOMEPAGE
+   Scoped to NEW mode only.
+   OLD mode remains visually unchanged.
+===================================================== */
+
+/* Hide NEW-only content outside NEW mode */
+
+.xland-new-only {
+    display: none !important;
+}
+
+body.xland-new-mode .xland-new-only {
+    display: block !important;
+}
+
+/* ---------- HERO BASE ---------- */
+
+body.xland-new-mode .xland-home-hero {
+    width: min(1450px, 94%);
+    min-height: 690px;
+    margin: 38px auto 75px;
+    padding: 85px 35px 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 38px;
+    border: 1px solid rgba(100, 180, 255, .23);
+
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(36, 223, 255, .18), transparent 42%),
+        radial-gradient(ellipse at 10% 70%, rgba(67, 255, 173, .13), transparent 40%),
+        radial-gradient(ellipse at 90% 70%, rgba(155, 108, 255, .18), transparent 42%),
+        linear-gradient(145deg, #050a17, #0b1630 52%, #070b19) !important;
+
+    box-shadow:
+        0 35px 110px rgba(0, 0, 0, .5),
+        inset 0 1px 0 rgba(255, 255, 255, .10),
+        0 0 55px rgba(36, 223, 255, .045);
+}
+
+/* Keep all hero content above decorations */
+
+body.xland-new-mode .xland-home-hero .hero-content {
+    position: relative;
+    z-index: 3;
+    width: min(100%, 1050px);
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* Grid */
+
+body.xland-new-mode .xland-home-hero .hero-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .23;
+    background-image:
+        linear-gradient(rgba(80, 160, 255, .13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(80, 160, 255, .13) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* ---------- NEW OVERLINE ---------- */
+
+body.xland-new-mode .new-hero-overline {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px auto 12px;
+    color: #9eb5d5;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+body.xland-new-mode .new-live-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: #43ffad;
+    box-shadow: 0 0 14px #43ffad;
+    animation: xland-live-pulse 1.8s infinite;
+}
+
+@keyframes xland-live-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.72); }
+}
+
+/* ---------- BADGE ---------- */
+
+body.xland-new-mode .xland-home-hero .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 23px;
+    border-radius: 40px;
+    color: #43ffad;
+    background: rgba(67, 255, 173, .075);
+    border: 1px solid rgba(67, 255, 173, .32);
+    box-shadow:
+        0 0 30px rgba(67, 255, 173, .13),
+        inset 0 0 18px rgba(67, 255, 173, .045);
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: 3px;
+}
+
+/* ---------- MAIN TITLE ---------- */
+
+body.xland-new-mode .xland-home-hero .hero-content h1 {
+    margin: 22px 0 18px;
+    font-size: clamp(48px, 8vw, 100px);
+    font-weight: 1000;
+    line-height: 1.13;
+    letter-spacing: -3px;
+    color: #fff;
+    text-shadow: 0 12px 50px rgba(0, 0, 0, .35);
+}
+
+body.xland-new-mode .xland-home-hero .hero-content h1 span {
+    display: inline-block;
+    background: linear-gradient(
+        100deg,
+        #43ffad,
+        #24dfff,
+        #8b9cff,
+        #c39aff,
+        #43ffad
+    );
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 22px rgba(36, 223, 255, .20));
+    animation: xland-new-title-flow 8s linear infinite;
+}
+
+@keyframes xland-new-title-flow {
+    to { background-position: 250% center; }
+}
+
+/* ---------- DESCRIPTION ---------- */
+
+body.xland-new-mode .xland-home-hero .hero-content > p {
+    max-width: 650px;
+    margin: 17px auto;
+    color: #b6c7df;
+    font-size: 17px;
+    line-height: 2;
+}
+
+body.xland-new-mode .xland-home-hero .new-hero-description {
+    max-width: 620px;
+    color: #8298b7;
+    font-size: 14px;
+    line-height: 2;
+    margin: 8px auto 25px;
+}
+
+/* ---------- HERO BUTTONS ---------- */
+
+body.xland-new-mode .xland-home-hero .hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 32px auto 38px;
+}
+
+body.xland-new-mode .xland-home-hero .hero-btn {
+    min-height: 55px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+body.xland-new-mode .xland-home-hero .hero-btn.primary {
+    color: #06130e;
+    background: linear-gradient(115deg, #43ffad, #24dfff);
+    border: 1px solid rgba(255, 255, 255, .24);
+    box-shadow: 0 12px 35px rgba(67, 255, 173, .20);
+}
+
+body.xland-new-mode .xland-home-hero .hero-btn.secondary {
+    color: #e7efff;
+    background: rgba(13, 28, 53, .72);
+    border: 1px solid rgba(100, 180, 255, .32);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .22);
+}
+
+body.xland-new-mode .xland-home-hero .hero-btn:hover {
+    transform: translateY(-5px);
+}
+
+body.xland-new-mode .xland-home-hero .hero-btn.primary:hover {
+    box-shadow: 0 18px 45px rgba(67, 255, 173, .32);
+}
+
+body.xland-new-mode .xland-home-hero .hero-btn.secondary:hover {
+    background: rgba(36, 223, 255, .13);
+    border-color: #24dfff;
+    box-shadow: 0 18px 45px rgba(36, 223, 255, .12);
+}
+
+body.xland-new-mode .new-button-arrow {
+    display: inline !important;
+    font-size: 18px;
+}
+
+/* ---------- THREE FEATURE CARDS ---------- */
+
+body.xland-new-mode .xland-home-hero .hero-stats {
+    width: min(920px, 100%);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 38px auto 0;
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat {
+    position: relative;
+    min-width: 0;
+    min-height: 145px;
+    padding: 23px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 9px;
+    text-align: left;
+    text-decoration: none;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(20, 39, 68, .82),
+        rgba(7, 16, 32, .88)
+    );
+    border: 1px solid rgba(120, 170, 255, .18);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .20);
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat:nth-child(1) {
+    --stat-accent: #43ffad;
+    --stat-glow: rgba(67, 255, 173, .13);
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat:nth-child(2) {
+    --stat-accent: #24dfff;
+    --stat-glow: rgba(36, 223, 255, .13);
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat:nth-child(3) {
+    --stat-accent: #b18aff;
+    --stat-glow: rgba(177, 138, 255, .14);
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -35px;
+    top: -40px;
+    border-radius: 50%;
+    background: var(--stat-glow);
+    filter: blur(25px);
+    pointer-events: none;
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat:hover {
+    transform: translateY(-8px);
+    border-color: var(--stat-accent);
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, .3),
+        0 0 25px var(--stat-glow);
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat strong {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: var(--stat-glow);
+    border: 1px solid var(--stat-accent);
+    font-size: 22px;
+    box-shadow: 0 0 20px var(--stat-glow);
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat > span {
+    color: #f4f8ff;
+    font-size: 15px;
+    font-weight: 950;
+}
+
+body.xland-new-mode .xland-home-hero .hero-stat small {
+    display: block !important;
+    color: #92a6c3;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+body.xland-new-mode .xland-home-hero .new-stat-arrow {
+    display: block !important;
+    position: absolute;
+    right: 18px;
+    top: 19px;
+    color: var(--stat-accent);
+    font-size: 18px;
+}
+
+/* ---------- ORBIT VISUAL ---------- */
+
+body.xland-new-mode .new-hero-orbit {
+    display: block !important;
+    position: absolute;
+    width: 470px;
+    height: 470px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+    opacity: .55;
+}
+
+body.xland-new-mode .new-orbit-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(36, 223, 255, .12);
+    border-radius: 50%;
+}
+
+body.xland-new-mode .new-orbit-ring-1 {
+    transform: rotateX(65deg) rotateZ(-25deg);
+    animation: xland-orbit-rotate 22s linear infinite;
+}
+
+body.xland-new-mode .new-orbit-ring-2 {
+    inset: 55px;
+    border-color: rgba(177, 138, 255, .15);
+    transform: rotateY(65deg) rotateZ(25deg);
+    animation: xland-orbit-rotate 28s linear infinite reverse;
+}
+
+@keyframes xland-orbit-rotate {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+}
+
+body.xland-new-mode .new-orbit-core {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: rgba(36, 223, 255, .17);
+    font-size: 100px;
+    font-weight: 1000;
+    text-shadow: 0 0 45px rgba(36, 223, 255, .20);
+}
+
+body.xland-new-mode .new-orbit-dot {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #43ffad;
+    box-shadow: 0 0 18px #43ffad;
+}
+
+body.xland-new-mode .new-orbit-dot-1 {
+    top: 50px;
+    left: 75px;
+}
+
+body.xland-new-mode .new-orbit-dot-2 {
+    right: 45px;
+    top: 190px;
+    background: #24dfff;
+    box-shadow: 0 0 18px #24dfff;
+}
+
+body.xland-new-mode .new-orbit-dot-3 {
+    bottom: 55px;
+    left: 180px;
+    background: #b18aff;
+    box-shadow: 0 0 18px #b18aff;
+}
+
+/* ---------- HERO FOOTER ---------- */
+
+body.xland-new-mode .new-hero-footer {
+    display: flex !important;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 30px auto 0;
+    color: #7187a7;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* ---------- PROJECTS SECTION ---------- */
+
+body.xland-new-mode .xland-projects {
+    width: min(1400px, 94%);
+    padding: 48px;
+    border-radius: 32px;
+    background:
+        radial-gradient(ellipse at 0 0, rgba(36, 223, 255, .10), transparent 40%),
+        radial-gradient(ellipse at 100% 100%, rgba(177, 138, 255, .10), transparent 40%),
+        linear-gradient(145deg, #0c172b, #070d19);
+    border: 1px solid rgba(100, 180, 255, .17);
+}
+
+body.xland-new-mode .xland-projects .projects-title {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 1000;
+}
+
+body.xland-new-mode .xland-projects .project-card {
+    min-height: 280px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(22, 39, 65, .96), rgba(7, 15, 29, .98));
+    border-color: rgba(120, 170, 255, .15);
+}
+
+body.xland-new-mode .xland-projects .project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(67, 255, 173, .48);
+    box-shadow: 0 25px 55px rgba(0, 0, 0, .38), 0 0 25px rgba(67, 255, 173, .08);
+}
+
+body.xland-new-mode .xland-projects .project-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    background: rgba(36, 223, 255, .09);
+    border: 1px solid rgba(36, 223, 255, .25);
+    box-shadow: 0 0 22px rgba(36, 223, 255, .08);
+}
+
+body.xland-new-mode .xland-projects .project-button {
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 850px) {
+    body.xland-new-mode .xland-home-hero {
+        min-height: auto;
+        padding: 65px 25px 40px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-stats {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-stat {
+        min-height: 120px;
+    }
+
+    body.xland-new-mode .new-hero-orbit {
+        width: 360px;
+        height: 360px;
+        opacity: .35;
+    }
+}
+
+@media (max-width: 600px) {
+    body.xland-new-mode .xland-home-hero {
+        width: 94%;
+        margin: 22px auto 45px;
+        padding: 48px 18px 30px;
+        border-radius: 25px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-content h1 {
+        font-size: clamp(39px, 11vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    body.xland-new-mode .new-hero-overline {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-content > p {
+        font-size: 14px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-btn {
+        width: 100%;
+        max-width: 330px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-stat {
+        padding: 19px;
+    }
+
+    body.xland-new-mode .new-hero-footer {
+        gap: 10px;
+        font-size: 8px;
+    }
+
+    body.xland-new-mode .new-hero-orbit {
+        width: 270px;
+        height: 270px;
+        opacity: .25;
+    }
+
+    body.xland-new-mode .xland-projects {
+        padding: 27px 17px;
+        border-radius: 24px;
+    }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    body.xland-new-mode .xland-home-hero *,
+    body.xland-new-mode .xland-home-hero::before,
+    body.xland-new-mode .xland-home-hero::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   XLAND HUB 7.0 — NAVBAR LAYER FIX
+   Keep Developer dropdown above the Hero
+========================================= */
+
+body.xland-new-mode > .xland-navbar {
+    position: sticky;
+    top: 12px;
+    z-index: 99999;
+}
+
+/* Keep dropdown above other navbar items */
+
+body.xland-new-mode .xland-nav-dropdown {
+    position: relative;
+    z-index: 100001;
+}
+
+body.xland-new-mode .xland-dropdown-panel {
+    position: absolute;
+    z-index: 100002;
+}
+
+/* Ensure dropdown remains visible */
+
+body.xland-new-mode .xland-nav-dropdown:hover .xland-dropdown-panel,
+body.xland-new-mode .xland-nav-dropdown.keyboard-open .xland-dropdown-panel,
+body.xland-new-mode .xland-nav-dropdown.mouse-open .xland-dropdown-panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* =================================================
+   XLAND HUB 7.0 — PREMIUM OLD / NEW SWITCH
+   Glassmorphism + Neon + Cyber UI
+================================================= */
+
+.xland-experience-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px;
+    margin: 0 14px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(18, 29, 49, .94),
+            rgba(5, 11, 24, .96));
+
+    border: 1px solid rgba(100, 180, 255, .25);
+    border-radius: 17px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, .3),
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 0 22px rgba(36, 223, 255, .07);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    overflow: hidden;
+    isolation: isolate;
+    flex-shrink: 0;
+}
+
+/* Subtle animated border glow */
+
+.xland-experience-switch::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(67, 255, 173, .5),
+        rgba(36, 223, 255, .5),
+        rgba(177, 138, 255, .5),
+        transparent
+    );
+
+    background-size: 250% 250%;
+    animation: xland-switch-border 7s linear infinite;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes xland-switch-border {
+    to {
+        background-position: 250% 50%;
+    }
+}
+
+/* Buttons */
+
+.xland-experience-switch button {
+    position: relative;
+    min-width: 67px;
+    min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 10px 17px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    background: transparent;
+    color: #8295b1;
+
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    transition:
+        color .3s ease,
+        background .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+}
+
+/* Button shine */
+
+.xland-experience-switch button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255,255,255,.15),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left .55s ease;
+    pointer-events: none;
+}
+
+.xland-experience-switch button:hover::before {
+    left: 140%;
+}
+
+/* Hover */
+
+.xland-experience-switch button:hover {
+    color: #fff;
+    background: rgba(255,255,255,.07);
+    border-color: rgba(255,255,255,.10);
+    transform: translateY(-2px);
+}
+
+/* OLD active */
+
+.xland-experience-switch button[data-experience="old"].active {
+    color: #fff;
+    background: linear-gradient(
+        135deg,
+        rgba(100, 130, 170, .32),
+        rgba(50, 75, 110, .28)
+    );
+
+    border-color: rgba(160, 190, 230, .4);
+
+    box-shadow:
+        0 0 18px rgba(120, 160, 220, .16),
+        inset 0 0 15px rgba(255,255,255,.04);
+}
+
+/* NEW active */
+
+.xland-experience-switch button[data-experience="new"].active {
+    color: #03150f;
+
+    background: linear-gradient(
+        115deg,
+        #43ffad,
+        #24dfff
+    );
+
+    border-color: rgba(255,255,255,.5);
+
+    box-shadow:
+        0 0 15px rgba(67,255,173,.35),
+        0 0 35px rgba(36,223,255,.20),
+        inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+/* Active hover */
+
+.xland-experience-switch button.active:hover {
+    transform: translateY(-2px) scale(1.035);
+}
+
+/* Keyboard accessibility */
+
+.xland-experience-switch button:focus-visible {
+    outline: 2px solid #43ffad;
+    outline-offset: 3px;
+}
+
+/* NEW mode frame glow */
+
+body.xland-new-mode .xland-experience-switch {
+    border-color: rgba(67,255,173,.25);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.35),
+        0 0 25px rgba(67,255,173,.09),
+        inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .xland-experience-switch {
+        width: fit-content;
+        max-width: 100%;
+        margin: 10px auto;
+        padding: 6px;
+        border-radius: 15px;
+    }
+
+    .xland-experience-switch button {
+        min-width: 85px;
+        min-height: 40px;
+        padding: 9px 15px;
+        font-size: 11px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .xland-experience-switch,
+    .xland-experience-switch *,
+    .xland-experience-switch::before {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ============================================
+   XLAND HUB 7.0 — FLOATING EXPERIENCE SWITCH
+   Bottom Right Premium Control
+============================================ */
+
+.xland-floating-switch {
+    position: fixed !important;
+
+    right: 25px !important;
+    bottom: 25px !important;
+    top: auto !important;
+    left: auto !important;
+
+    z-index: 999999 !important;
+
+    margin: 0 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px;
+
+    border-radius: 18px;
+
+    background: rgba(5, 13, 27, .88);
+
+    border: 1px solid rgba(67, 255, 173, .28);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.4),
+        0 0 25px rgba(36,223,255,.12),
+        inset 0 1px 0 rgba(255,255,255,.1);
+
+    animation: xland-floating-enter .65s ease both;
+}
+
+@keyframes xland-floating-enter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.xland-floating-switch button {
+    min-width: 65px;
+    min-height: 42px;
+    border-radius: 12px;
+}
+
+/* Active NEW glow */
+
+.xland-floating-switch button[data-experience="new"].active {
+    box-shadow:
+        0 0 15px rgba(67,255,173,.4),
+        0 0 30px rgba(36,223,255,.2);
+}
+
+/* Mobile positioning */
+
+@media (max-width: 600px) {
+    .xland-floating-switch {
+        right: 14px !important;
+        bottom: 16px !important;
+
+        padding: 6px;
+        border-radius: 15px;
+    }
+
+    .xland-floating-switch button {
+        min-width: 60px;
+        min-height: 39px;
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+}
+
+/* Respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .xland-floating-switch {
+        animation: none !important;
+    }
+}
+
+/* =========================================
+   XLAND FLOATING EXPERIENCE SWITCH
+   PREMIUM GLASS / NEON UI
+========================================= */
+
+.xland-floating-experience {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    z-index: 999990;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 12px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 25, 43, 0.94),
+            rgba(5, 12, 25, 0.91)
+        );
+
+    border: 1px solid rgba(57, 255, 136, 0.25);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.38),
+        0 0 25px rgba(57, 255, 136, 0.09);
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.xland-floating-experience:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(57, 255, 136, 0.55);
+
+    box-shadow:
+        0 16px 45px rgba(0, 0, 0, 0.45),
+        0 0 30px rgba(57, 255, 136, 0.15);
+}
+
+.xland-experience-label {
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    color: #8fa5bd;
+}
+
+.xland-experience-options {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 4px;
+
+    border-radius: 13px;
+
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.xland-floating-experience button {
+    border: 1px solid transparent;
+
+    outline: none;
+
+    cursor: pointer;
+
+    padding: 10px 14px;
+
+    border-radius: 10px;
+
+    color: #a7b6c9;
+
+    background: transparent;
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: .5px;
+
+    transition: all .3s ease;
+}
+
+.xland-floating-experience button:hover {
+    color: white;
+
+    background: rgba(255, 255, 255, 0.07);
+}
+
+/* ACTIVE OLD */
+
+.xland-floating-experience button.active[data-experience="old"] {
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #475569,
+            #334155
+        );
+
+    border-color: rgba(255,255,255,.15);
+
+    box-shadow: 0 0 15px rgba(148,163,184,.18);
+}
+
+/* ACTIVE NEW */
+
+.xland-floating-experience button.active[data-experience="new"] {
+    color: #03130a;
+
+    background:
+        linear-gradient(
+            120deg,
+            #39ff88,
+            #16d9d2
+        );
+
+    border-color: rgba(57,255,136,.65);
+
+    box-shadow:
+        0 0 15px rgba(57,255,136,.28),
+        0 0 25px rgba(22,217,210,.12);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .xland-floating-experience {
+        right: 14px;
+        bottom: 14px;
+
+        padding: 9px;
+
+        border-radius: 16px;
+    }
+
+    .xland-floating-experience button {
+        padding: 9px 12px;
+
+        font-size: 11px;
+    }
+
+    .xland-experience-label {
+        font-size: 8px;
+    }
+
+}

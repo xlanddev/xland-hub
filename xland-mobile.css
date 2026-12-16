@@ -976,3 +976,76 @@ iframe {
         right: auto;
     }
 }
+
+
+/* =========================================================
+   XLAND MOBILE DRAWER - POSITION & LAYER FIX
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .xland-navbar {
+        z-index: 99999;
+    }
+
+    .xland-mobile-backdrop {
+        position: fixed !important;
+        inset: 0 !important;
+
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+
+        z-index: 1000000 !important;
+
+        background: rgba(0, 0, 0, 0.48) !important;
+    }
+
+    .xland-mobile-panel {
+        position: fixed !important;
+
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+
+        width: min(88vw, 390px) !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+
+        max-height: 100vh !important;
+        max-height: 100dvh !important;
+
+        margin: 0 !important;
+
+        z-index: 1000001 !important;
+
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+
+        background:
+            linear-gradient(
+                145deg,
+                #101d29,
+                #07111c
+            ) !important;
+
+        transform: translateX(105%);
+        transition: transform .3s ease;
+    }
+
+    .xland-mobile-panel.open {
+        display: block !important;
+        transform: translateX(0) !important;
+    }
+
+    .xland-mobile-backdrop.show {
+        display: block !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .xland-mobile-panel {
+        width: 94vw !important;
+    }
+}

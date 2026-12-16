@@ -725,3 +725,317 @@
         flex-wrap: wrap;
     }
 }
+
+
+/* =========================================================
+   XLAND AI COPILOT 6.0
+   NEXUS AI - VISUAL UPGRADE
+========================================================= */
+
+.xland-ai-copilot {
+    isolation: isolate;
+    border-radius: 30px;
+    background: linear-gradient(
+        125deg,
+        #16d9d2,
+        #718cff,
+        #a855f7,
+        #16d9d2
+    );
+    background-size: 250% 250%;
+    animation: nexusBorder 12s ease infinite;
+    box-shadow:
+        0 25px 90px rgba(0,0,0,.42),
+        0 0 45px rgba(56,189,248,.10);
+}
+
+@keyframes nexusBorder {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.xland-ai-copilot-inner {
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 85% 0%,
+            rgba(56,189,248,.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 0% 100%,
+            rgba(99,102,241,.12),
+            transparent 40%
+        ),
+        linear-gradient(145deg,#071426,#0b1020 65%,#10152b);
+}
+
+/* Header */
+
+.copilot-header {
+    position: relative;
+    padding-bottom: 23px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.copilot-icon {
+    position: relative;
+    overflow: hidden;
+    border-radius: 19px;
+    background: linear-gradient(
+        145deg,
+        rgba(56,189,248,.24),
+        rgba(99,102,241,.22),
+        rgba(168,85,247,.15)
+    );
+    border-color: rgba(125,190,255,.42);
+    box-shadow:
+        0 0 30px rgba(56,189,248,.18),
+        inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+.copilot-icon::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -50%;
+    width: 50%;
+    height: 300%;
+    transform: rotate(25deg);
+    background: rgba(255,255,255,.20);
+    animation: copilotIconScan 5s ease-in-out infinite;
+}
+
+@keyframes copilotIconScan {
+    0%,65% { left: -60%; }
+    100% { left: 150%; }
+}
+
+.copilot-title h2 {
+    font-size: clamp(20px,3vw,27px);
+    font-weight: 950;
+    letter-spacing: .3px;
+    background: linear-gradient(90deg,#fff,#b9eaff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.copilot-title p {
+    line-height: 1.9;
+}
+
+/* Online status */
+
+.copilot-online {
+    box-shadow: 0 0 22px rgba(74,222,128,.07);
+    backdrop-filter: blur(10px);
+}
+
+/* Search panel */
+
+.copilot-search-area {
+    margin-top: 27px;
+}
+
+.copilot-search-box {
+    position: relative;
+    padding: 9px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(125,190,255,.17);
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.20),
+        inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+.copilot-search-box:focus-within {
+    border-color: rgba(56,189,248,.75);
+    box-shadow:
+        0 0 0 4px rgba(56,189,248,.09),
+        0 15px 45px rgba(0,0,0,.25),
+        0 0 30px rgba(56,189,248,.10);
+    transform: translateY(-2px);
+}
+
+.copilot-search-icon {
+    border-radius: 13px;
+    background: rgba(56,189,248,.08);
+}
+
+#copilotSearch {
+    font-size: 14px;
+    font-weight: 600;
+    caret-color: #38bdf8;
+}
+
+#copilotSearch::placeholder {
+    color: #8295ad;
+}
+
+#copilotSearchButton {
+    min-width: 105px;
+    border-radius: 13px;
+    background: linear-gradient(115deg,#2563eb,#06b6d4);
+    box-shadow:
+        0 7px 22px rgba(37,99,235,.24),
+        inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+#copilotSearchButton:hover {
+    filter: brightness(1.12);
+    box-shadow:
+        0 12px 30px rgba(37,99,235,.38),
+        0 0 20px rgba(56,189,248,.15);
+}
+
+/* Suggestions */
+
+.copilot-suggestions-title {
+    color: #91a8c2;
+    letter-spacing: 1.4px;
+}
+
+.copilot-suggestion {
+    border-radius: 30px;
+    background: rgba(255,255,255,.035);
+    border-color: rgba(255,255,255,.09);
+    backdrop-filter: blur(10px);
+}
+
+.copilot-suggestion:hover {
+    background: linear-gradient(
+        110deg,
+        rgba(56,189,248,.14),
+        rgba(99,102,241,.12)
+    );
+    box-shadow: 0 7px 22px rgba(56,189,248,.08);
+}
+
+/* Result card */
+
+.copilot-result {
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    border-radius: 21px;
+    border-color: rgba(56,189,248,.25);
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(56,189,248,.13),
+            transparent 45%
+        ),
+        linear-gradient(
+            140deg,
+            rgba(15,35,58,.95),
+            rgba(14,20,42,.98)
+        );
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.22),
+        inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.copilot-result.show {
+    animation: nexusResultIn .45s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes nexusResultIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.copilot-result-icon {
+    border-radius: 16px;
+    background: linear-gradient(
+        145deg,
+        rgba(56,189,248,.17),
+        rgba(99,102,241,.15)
+    );
+    box-shadow: 0 0 25px rgba(56,189,248,.08);
+}
+
+.copilot-result-info h3 {
+    font-weight: 900;
+    letter-spacing: .2px;
+}
+
+.copilot-result-info p {
+    line-height: 2;
+}
+
+.copilot-open {
+    border-radius: 12px;
+    background: linear-gradient(
+        110deg,
+        rgba(56,189,248,.12),
+        rgba(99,102,241,.12)
+    );
+}
+
+.copilot-open:hover {
+    background: linear-gradient(110deg,#38bdf8,#818cf8);
+    box-shadow: 0 8px 24px rgba(56,189,248,.20);
+}
+
+/* No result */
+
+.copilot-no-result {
+    border-radius: 17px;
+    border-color: rgba(248,113,113,.18);
+    background: rgba(248,113,113,.045);
+    color: #cbd5e1;
+    line-height: 2;
+}
+
+.copilot-no-result.show {
+    animation: nexusResultIn .35s ease both;
+}
+
+/* Footer */
+
+.copilot-footer {
+    color: #8093aa;
+}
+
+.copilot-footer span {
+    gap: 8px;
+}
+
+/* Responsive */
+
+@media(max-width:700px) {
+    .xland-ai-copilot {
+        border-radius: 24px;
+    }
+
+    .xland-ai-copilot-inner {
+        padding: 21px;
+    }
+
+    .copilot-search-box {
+        border-radius: 16px;
+    }
+
+    .copilot-result {
+        padding: 17px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .xland-ai-copilot,
+    .copilot-icon,
+    .copilot-icon::after,
+    .copilot-online-dot,
+    .copilot-result,
+    .copilot-no-result {
+        animation: none !important;
+        transition: none !important;
+    }
+}

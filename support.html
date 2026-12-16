@@ -3,11 +3,13 @@
 <html lang="fa" dir="rtl">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Xland Support</title>
+    <meta name="theme-color" content="#050b18">
+    <meta name="description" content="XLAND Support Center 7.0 - مرکز پشتیبانی اکوسیستم XLAND">
+
+    <title>XLAND Support 7.0 | Next Generation Support Center</title>
 
     <link rel="icon" type="image/png" href="xland-icon.png">
 
@@ -15,102 +17,1190 @@
     <link rel="stylesheet" href="support.css">
     <link rel="stylesheet" href="mobile.css">
 
+    <style>
+        /* =========================================
+           XLAND SUPPORT 7.0 - COMPLETE REDESIGN
+        ========================================= */
+
+        .support-page {
+            --v7-cyan: #00eaff;
+            --v7-blue: #398cff;
+            --v7-purple: #a477ff;
+            --v7-green: #55ffb4;
+            --v7-text: #f1f7ff;
+            --v7-muted: #9aacc3;
+            --v7-border: rgba(148, 190, 230, .13);
+
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #050b18;
+            color: var(--v7-text);
+        }
+
+        .support-page *,
+        .support-page *::before,
+        .support-page *::after {
+            box-sizing: border-box;
+        }
+
+        .support-page button,
+        .support-page input,
+        .support-page textarea,
+        .support-page select {
+            font: inherit;
+        }
+
+        .support-page button {
+            cursor: pointer;
+        }
+
+        .bg-orb {
+            position: fixed;
+            width: 440px;
+            height: 440px;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            opacity: .14;
+            z-index: 0;
+        }
+
+        .orb-1 {
+            background: #00bfff;
+            top: -180px;
+            right: -170px;
+        }
+
+        .orb-2 {
+            background: #8655ff;
+            bottom: -180px;
+            left: -180px;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: .09;
+            background-image:
+                linear-gradient(rgba(0,234,255,.13) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,234,255,.13) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
+        .support-page > *:not(.bg-orb):not(.bg-grid) {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HEADER */
+
+        .support-header {
+            position: sticky;
+            top: 12px;
+            z-index: 1000;
+            width: min(1450px, calc(100% - 40px));
+            min-height: 82px;
+            margin: 15px auto 0;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border: 1px solid var(--v7-border);
+            border-radius: 19px;
+            background: rgba(8, 18, 35, .84);
+            backdrop-filter: blur(25px);
+            box-shadow: 0 15px 55px rgba(0,0,0,.24);
+        }
+
+        .support-logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            flex-shrink: 0;
+        }
+
+        .support-logo img {
+            width: 47px;
+            height: 47px;
+            object-fit: contain;
+            border-radius: 14px;
+            padding: 5px;
+            border: 1px solid rgba(0,234,255,.25);
+            background: rgba(0,234,255,.07);
+        }
+
+        .support-logo h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 950;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .support-logo span {
+            display: block;
+            margin-top: 5px;
+            color: var(--v7-cyan);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .support-nav {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px;
+            border-radius: 13px;
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(255,255,255,.06);
+        }
+
+        .nav-btn {
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 9px;
+            color: #a7b8cc;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 850;
+            transition: .25s ease;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            color: #fff;
+            background: linear-gradient(
+                110deg,
+                rgba(0,234,255,.16),
+                rgba(100,115,255,.16)
+            );
+            box-shadow: inset 0 0 0 1px rgba(0,234,255,.18);
+        }
+
+        .back-home {
+            padding: 12px 17px;
+            border: 1px solid rgba(0,234,255,.25);
+            border-radius: 11px;
+            color: var(--v7-cyan);
+            background: rgba(0,234,255,.06);
+            font-size: 11px;
+            font-weight: 900;
+            text-decoration: none;
+            transition: .25s ease;
+            white-space: nowrap;
+        }
+
+        .back-home:hover {
+            background: rgba(0,234,255,.15);
+            transform: translateY(-2px);
+        }
+
+        /* PAGE SECTIONS */
+
+        .page-section {
+            display: none;
+            animation: supportPageEnter .45s ease both;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes supportPageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HERO */
+
+        .support-hero {
+            position: relative;
+            min-height: 650px;
+            width: min(1450px, calc(100% - 40px));
+            margin: 35px auto 0;
+            padding: 90px 7%;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 65px;
+            border: 1px solid rgba(0,234,255,.12);
+            border-radius: 30px;
+            overflow: hidden;
+            isolation: isolate;
+            background:
+                radial-gradient(ellipse at 80% 20%, rgba(0,234,255,.09), transparent 40%),
+                linear-gradient(125deg, #09182c, #07101f 65%, #10112c);
+        }
+
+        .support-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: .13;
+            background-image:
+                linear-gradient(rgba(0,234,255,.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,234,255,.15) 1px, transparent 1px);
+            background-size: 45px 45px;
+        }
+
+        .hero-content {
+            max-width: 680px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 17px;
+            border: 1px solid rgba(0,234,255,.24);
+            border-radius: 7px;
+            color: #9befff;
+            background: rgba(0,234,255,.07);
+            font-size: 10px;
+            font-weight: 950;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-content h2 {
+            margin: 29px 0 20px;
+            color: white;
+            font-size: clamp(36px, 5vw, 65px);
+            font-weight: 950;
+            line-height: 1.45;
+        }
+
+        .hero-content h2 span {
+            display: block;
+            color: transparent;
+            background: linear-gradient(90deg, #00eaff, #649aff, #b27bff);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .hero-content > p {
+            max-width: 560px;
+            color: var(--v7-muted);
+            font-size: 15px;
+            line-height: 2.2;
+        }
+
+        /* SEARCH */
+
+        .support-search {
+            width: min(560px, 100%);
+            height: 66px;
+            margin-top: 30px;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border: 1px solid rgba(0,234,255,.2);
+            border-radius: 13px;
+            background: rgba(2,10,24,.75);
+            transition: .3s ease;
+        }
+
+        .support-search:focus-within {
+            border-color: var(--v7-cyan);
+            box-shadow: 0 0 30px rgba(0,234,255,.10);
+        }
+
+        .support-search > span {
+            font-size: 20px;
+        }
+
+        .support-search input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            color: white;
+            background: transparent;
+            font-size: 13px;
+        }
+
+        .support-search input::placeholder {
+            color: #71849e;
+        }
+
+        .support-search kbd {
+            padding: 5px 8px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 5px;
+            color: #8195ac;
+            font-size: 9px;
+            white-space: nowrap;
+        }
+
+        .search-status {
+            min-height: 25px;
+            margin-top: 9px;
+            color: var(--v7-cyan);
+            font-size: 12px;
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            position: relative;
+            min-height: 410px;
+            display: grid;
+            place-items: center;
+        }
+
+        .hero-visual-glow {
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            background: rgba(0,200,255,.12);
+            filter: blur(75px);
+        }
+
+        .hero-core {
+            position: relative;
+            width: 245px;
+            height: 245px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(0,234,255,.35);
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, rgba(0,234,255,.14), #09172c 70%);
+            box-shadow:
+                0 0 65px rgba(0,234,255,.13),
+                inset 0 0 45px rgba(0,234,255,.10);
+        }
+
+        .hero-core-icon {
+            font-size: 52px;
+            filter: drop-shadow(0 0 15px rgba(0,234,255,.5));
+        }
+
+        .hero-core strong {
+            color: white;
+            font-size: 27px;
+            font-weight: 950;
+            letter-spacing: 3px;
+        }
+
+        .hero-core small {
+            color: var(--v7-cyan);
+            font-size: 9px;
+            letter-spacing: 3px;
+        }
+
+        .hero-ring {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(0,234,255,.24);
+            border-radius: 50%;
+            transform: rotateX(65deg) rotate(-25deg);
+        }
+
+        .hero-ring.ring-two {
+            width: 390px;
+            height: 390px;
+            border-color: rgba(164,119,255,.27);
+            transform: rotateX(65deg) rotate(35deg);
+        }
+
+        .hero-floating-card {
+            position: absolute;
+            padding: 14px 17px;
+            border: 1px solid rgba(0,234,255,.19);
+            border-radius: 12px;
+            background: rgba(7,19,37,.9);
+            box-shadow: 0 15px 35px rgba(0,0,0,.25);
+            backdrop-filter: blur(15px);
+        }
+
+        .hero-floating-card small {
+            display: block;
+            color: #718aa7;
+            font-size: 9px;
+        }
+
+        .hero-floating-card strong {
+            display: block;
+            margin-top: 6px;
+            color: #e7f8ff;
+            font-size: 11px;
+        }
+
+        .floating-one {
+            top: 35px;
+            right: 0;
+        }
+
+        .floating-two {
+            bottom: 35px;
+            left: 0;
+        }
+
+        /* QUICK HELP */
+
+        .quick-help {
+            width: min(1200px, calc(100% - 40px));
+            margin: -25px auto 75px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .quick-card {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding: 23px;
+            border: 1px solid var(--v7-border);
+            border-radius: 17px;
+            background: #0c192b;
+            box-shadow: 0 15px 35px rgba(0,0,0,.22);
+            transition: .3s ease;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,234,255,.3);
+        }
+
+        .quick-card > strong {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 14px;
+            background: rgba(0,234,255,.09);
+            font-size: 24px;
+        }
+
+        .quick-card > div {
+            flex: 1;
+        }
+
+        .quick-card b,
+        .quick-card span {
+            display: block;
+        }
+
+        .quick-card b {
+            color: white;
+            font-size: 14px;
+        }
+
+        .quick-card span {
+            margin-top: 7px;
+            color: #8296b0;
+            font-size: 11px;
+        }
+
+        .quick-card button {
+            padding: 11px 16px;
+            border: 1px solid rgba(0,234,255,.23);
+            border-radius: 9px;
+            color: var(--v7-cyan);
+            background: rgba(0,234,255,.06);
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        /* SUPPORT CATEGORIES */
+
+        .support-section {
+            width: min(1300px, calc(100% - 40px));
+            margin: 0 auto 100px;
+        }
+
+        .section-title {
+            margin: 0;
+            color: white;
+            font-size: clamp(27px, 4vw, 39px);
+            font-weight: 950;
+        }
+
+        .section-subtitle {
+            margin: 12px 0 35px;
+            color: #8296af;
+            font-size: 13px;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .support-card {
+            position: relative;
+            min-height: 330px;
+            padding: 27px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #11223a, #081321);
+            transition: .35s ease;
+        }
+
+        .support-card::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            top: -110px;
+            left: -90px;
+            border-radius: 50%;
+            background: rgba(0,234,255,.15);
+            filter: blur(45px);
+            opacity: .5;
+        }
+
+        .support-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0,234,255,.35);
+            box-shadow: 0 22px 55px rgba(0,0,0,.3);
+        }
+
+        .support-icon {
+            width: 60px;
+            height: 60px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(0,234,255,.17);
+            border-radius: 17px;
+            background: rgba(0,234,255,.08);
+            font-size: 29px;
+        }
+
+        .card-badge {
+            margin-top: 23px;
+            color: var(--v7-cyan);
+            font-size: 9px;
+            font-weight: 950;
+            letter-spacing: 2px;
+        }
+
+        .support-card h3 {
+            margin: 12px 0 10px;
+            color: white;
+            font-size: 21px;
+            font-weight: 950;
+        }
+
+        .support-card p {
+            flex: 1;
+            color: #9aabc0;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .support-card > button {
+            width: fit-content;
+            margin-top: 17px;
+            padding: 12px 16px;
+            border: 1px solid rgba(0,234,255,.3);
+            border-radius: 9px;
+            color: var(--v7-cyan);
+            background: rgba(0,234,255,.06);
+            font-size: 11px;
+            font-weight: 900;
+            transition: .25s ease;
+        }
+
+        .support-card > button:hover {
+            color: #04111b;
+            background: var(--v7-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* INTERNAL HERO */
+
+        .internal-hero {
+            width: min(1200px, calc(100% - 40px));
+            margin: 75px auto 45px;
+            padding: 65px 30px;
+            text-align: center;
+            border: 1px solid var(--v7-border);
+            border-radius: 24px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(0,234,255,.13), transparent 60%),
+                #0a1729;
+        }
+
+        .internal-hero h2 {
+            margin: 20px 0 10px;
+            color: white;
+            font-size: clamp(30px, 5vw, 49px);
+            font-weight: 950;
+        }
+
+        .internal-hero p {
+            color: #91a4bc;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* FAQ */
+
+        .faq-container {
+            width: min(950px, calc(100% - 40px));
+            margin: 0 auto 100px;
+        }
+
+        .faq-item {
+            margin-bottom: 13px;
+            overflow: hidden;
+            border: 1px solid var(--v7-border);
+            border-radius: 15px;
+            background: #0b192c;
+            transition: .25s ease;
+        }
+
+        .faq-item:hover,
+        .faq-item.active {
+            border-color: rgba(0,234,255,.32);
+        }
+
+        .faq-question {
+            width: 100%;
+            min-height: 72px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border: 0;
+            color: #eaf5ff;
+            background: transparent;
+            text-align: right;
+            font-size: 13px;
+            font-weight: 850;
+        }
+
+        .faq-question b {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 9px;
+            color: var(--v7-cyan);
+            background: rgba(0,234,255,.09);
+            font-size: 18px;
+        }
+
+        .faq-answer {
+            padding: 0 22px 20px;
+            color: #9aadc2;
+            font-size: 12px;
+            line-height: 2.2;
+        }
+
+        /* TICKETS */
+
+        .ticket-dashboard {
+            width: min(1200px, calc(100% - 40px));
+            margin: 0 auto 100px;
+            padding: 28px;
+            border: 1px solid var(--v7-border);
+            border-radius: 23px;
+            background: #0a1729;
+        }
+
+        .ticket-toolbar {
+            display: flex;
+            justify-content: flex-start;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .ticket-action-btn {
+            padding: 13px 18px;
+            border: 1px solid rgba(0,234,255,.22);
+            border-radius: 10px;
+            color: var(--v7-cyan);
+            background: rgba(0,234,255,.06);
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .ticket-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            min-height: 110px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--v7-border);
+            border-radius: 15px;
+            background: linear-gradient(145deg, #12243b, #0b1829);
+        }
+
+        .stat-card > span {
+            font-size: 26px;
+        }
+
+        .stat-card small,
+        .stat-card strong {
+            display: block;
+        }
+
+        .stat-card small {
+            color: #879bb4;
+            font-size: 11px;
+        }
+
+        .stat-card strong {
+            margin-top: 6px;
+            color: white;
+            font-size: 25px;
+        }
+
+        .tickets-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .empty-tickets {
+            padding: 55px 20px;
+            text-align: center;
+            border: 1px dashed rgba(0,234,255,.2);
+            border-radius: 17px;
+            background: rgba(0,234,255,.025);
+        }
+
+        .empty-tickets > div {
+            font-size: 42px;
+        }
+
+        .empty-tickets h3 {
+            color: white;
+            font-size: 19px;
+        }
+
+        .empty-tickets p {
+            color: #8da1b9;
+            font-size: 12px;
+        }
+
+        .empty-tickets button {
+            margin-top: 15px;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 9px;
+            color: #06121e;
+            background: var(--v7-cyan);
+            font-weight: 900;
+        }
+
+        /* MODALS */
+
+        .modal {
+            z-index: 5000;
+        }
+
+        .modal-backdrop {
+            background: rgba(1,6,16,.82);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-container,
+        .ticket-details-container,
+        .confirm-container {
+            border: 1px solid rgba(0,234,255,.2);
+            border-radius: 23px;
+            background: #0a1729;
+            box-shadow: 0 35px 100px rgba(0,0,0,.55);
+        }
+
+        .form-header,
+        .ticket-details-header {
+            border-bottom: 1px solid var(--v7-border);
+        }
+
+        .form-header h2,
+        .ticket-details-header h2 {
+            color: white;
+            font-weight: 950;
+        }
+
+        .form-header span,
+        .ticket-details-header span {
+            color: var(--v7-cyan);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .close-form {
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 10px;
+            color: white;
+            background: rgba(255,255,255,.06);
+        }
+
+        .form-group label {
+            color: #c8d8e9;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px;
+            border: 1px solid rgba(0,234,255,.15);
+            border-radius: 10px;
+            outline: 0;
+            color: white;
+            background: #071323;
+        }
+
+        .form-group textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--v7-cyan);
+            box-shadow: 0 0 20px rgba(0,234,255,.08);
+        }
+
+        .form-group option {
+            color: white;
+            background: #0a1729;
+        }
+
+        .backend-note {
+            padding: 13px;
+            border: 1px solid rgba(0,234,255,.12);
+            border-radius: 10px;
+            color: #9bb4ce;
+            background: rgba(0,234,255,.04);
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .submit-support {
+            width: 100%;
+            min-height: 52px;
+            border: 0;
+            border-radius: 11px;
+            color: #04121e;
+            background: linear-gradient(100deg, #00eaff, #83aaff);
+            font-weight: 950;
+        }
+
+        .confirm-container {
+            padding: 30px;
+        }
+
+        .confirm-container h2 {
+            color: white;
+        }
+
+        .confirm-container p {
+            color: #9aadc2;
+        }
+
+        .toast {
+            z-index: 6000;
+        }
+
+        /* FOOTER */
+
+        .support-footer {
+            margin-top: 80px;
+            padding: 55px 25px 35px;
+            text-align: center;
+            border-top: 1px solid var(--v7-border);
+            background: linear-gradient(180deg, transparent, rgba(0,234,255,.04));
+        }
+
+        .support-footer h3 {
+            margin: 0;
+            color: transparent;
+            background: linear-gradient(90deg, #fff, #00eaff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            font-size: 27px;
+            font-weight: 950;
+            letter-spacing: 3px;
+        }
+
+        .support-footer p {
+            margin: 12px 0 20px;
+            color: #8195ae;
+            font-size: 11px;
+        }
+
+        .support-footer > div {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .support-footer button,
+        .support-footer > a {
+            padding: 10px 15px;
+            border: 1px solid rgba(0,234,255,.16);
+            border-radius: 9px;
+            color: #a9c2d9;
+            background: rgba(0,234,255,.04);
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .support-footer > a {
+            display: inline-block;
+            margin-top: 22px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .support-header {
+                flex-wrap: wrap;
+            }
+
+            .support-hero {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 75px 7%;
+            }
+
+            .hero-visual {
+                min-height: 370px;
+            }
+
+            .support-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .support-header {
+                width: calc(100% - 20px);
+                top: 5px;
+                margin-top: 8px;
+                padding: 12px;
+                justify-content: center;
+            }
+
+            .support-logo {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .support-nav {
+                width: 100%;
+                justify-content: center;
+                overflow-x: auto;
+            }
+
+            .nav-btn {
+                padding: 10px 12px;
+                white-space: nowrap;
+            }
+
+            .back-home {
+                width: 100%;
+                text-align: center;
+            }
+
+            .support-hero {
+                width: calc(100% - 20px);
+                margin-top: 15px;
+                padding: 55px 22px;
+                border-radius: 20px;
+            }
+
+            .hero-content h2 {
+                font-size: 37px;
+            }
+
+            .hero-content > p {
+                font-size: 13px;
+            }
+
+            .support-search {
+                height: 57px;
+            }
+
+            .support-search kbd {
+                display: none;
+            }
+
+            .hero-visual {
+                min-height: 310px;
+            }
+
+            .hero-core {
+                width: 190px;
+                height: 190px;
+            }
+
+            .hero-ring {
+                width: 260px;
+                height: 260px;
+            }
+
+            .hero-ring.ring-two {
+                width: 300px;
+                height: 300px;
+            }
+
+            .hero-floating-card {
+                padding: 10px;
+            }
+
+            .quick-help {
+                width: calc(100% - 25px);
+                grid-template-columns: 1fr;
+                margin-top: 20px;
+            }
+
+            .quick-card {
+                padding: 17px;
+            }
+
+            .support-section,
+            .faq-container,
+            .ticket-dashboard {
+                width: calc(100% - 25px);
+            }
+
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-card {
+                min-height: 290px;
+            }
+
+            .internal-hero {
+                width: calc(100% - 25px);
+                padding: 45px 20px;
+            }
+
+            .ticket-dashboard {
+                padding: 15px;
+            }
+
+            .ticket-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .ticket-toolbar {
+                flex-wrap: wrap;
+            }
+
+            .ticket-action-btn {
+                flex: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .support-page *,
+            .support-page *::before,
+            .support-page *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
 
 <div class="support-page">
 
-    <!-- =========================================
-         BACKGROUND EFFECTS
-    ========================================== -->
-
     <div class="bg-orb orb-1"></div>
     <div class="bg-orb orb-2"></div>
     <div class="bg-grid"></div>
 
-
-    <!-- =========================================
-         HEADER
-    ========================================== -->
+    <!-- HEADER -->
 
     <header class="support-header">
 
         <div class="support-logo">
-
             <img src="xland-icon.png" alt="Xland">
-
             <div>
-
                 <h1>XLAND SUPPORT</h1>
-
-                <span>
-                    Support Center 6.2
-                </span>
-
+                <span>SUPPORT CENTER / 7.0</span>
             </div>
-
         </div>
-
 
         <nav class="support-nav">
 
-            <button
-                class="nav-btn active"
-                data-section="support"
-            >
+            <button class="nav-btn active" data-section="support">
                 🛠️ پشتیبانی
             </button>
 
-            <button
-                class="nav-btn"
-                data-section="faq"
-            >
+            <button class="nav-btn" data-section="faq">
                 📚 FAQ
             </button>
 
-            <button
-                class="nav-btn"
-                data-section="tickets"
-            >
+            <button class="nav-btn" data-section="tickets">
                 🎫 Tickets
             </button>
 
         </nav>
 
-
-        <a
-            href="index.html"
-            class="back-home"
-        >
+        <a href="index.html" class="back-home">
             ← صفحه اصلی
         </a>
 
     </header>
 
 
-    <!-- =========================================
-         MAIN
-    ========================================== -->
-
     <main>
 
+        <!-- SUPPORT -->
 
-        <!-- =====================================
-             SUPPORT SECTION
-        ====================================== -->
-
-        <section
-            id="support"
-            class="page-section active"
-        >
+        <section id="support" class="page-section active">
 
             <div class="support-hero">
 
                 <div class="hero-content">
 
                     <span class="hero-badge">
-                        🛡️ XLAND SUPPORT CENTER 6.2
+                        <span>✦</span>
+                        XLAND SUPPORT SYSTEM / 7.0
                     </span>
 
                     <h2>
@@ -120,14 +1210,11 @@
 
                     <p>
                         مشکل، باگ، پیشنهاد یا سوالی داری؟
-                        موضوع موردنظر خودت رو پیدا کن و درخواستت رو برای تیم Xland ارسال کن.
+                        موضوع موردنظر خودت رو پیدا کن و درخواستت رو
+                        برای تیم Xland ارسال کن.
                     </p>
 
-
-                    <!-- SEARCH -->
-
                     <div class="support-search">
-
                         <span>🔎</span>
 
                         <input
@@ -138,23 +1225,40 @@
                         >
 
                         <kbd>CTRL + K</kbd>
-
                     </div>
 
+                    <div id="searchStatus" class="search-status"></div>
 
-                    <div
-                        id="searchStatus"
-                        class="search-status"
-                    ></div>
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="hero-visual-glow"></div>
+                    <div class="hero-ring"></div>
+                    <div class="hero-ring ring-two"></div>
+
+                    <div class="hero-core">
+                        <span class="hero-core-icon">✦</span>
+                        <strong>XLAND</strong>
+                        <small>SUPPORT CORE</small>
+                    </div>
+
+                    <div class="hero-floating-card floating-one">
+                        <small>PLATFORM</small>
+                        <strong>XLAND HUB 7.0</strong>
+                    </div>
+
+                    <div class="hero-floating-card floating-two">
+                        <small>SUPPORT SYSTEM</small>
+                        <strong>HELP CENTER</strong>
+                    </div>
 
                 </div>
 
             </div>
 
 
-            <!-- =================================
-                 QUICK HELP
-            ================================== -->
+            <!-- QUICK HELP -->
 
             <section class="quick-help">
 
@@ -164,20 +1268,14 @@
 
                     <div>
                         <b>Ticket Center</b>
-
-                        <span>
-                            درخواست‌های خود را پیگیری کنید
-                        </span>
+                        <span>درخواست‌های خود را پیگیری کنید</span>
                     </div>
 
-                    <button
-                        onclick="showSection('tickets')"
-                    >
+                    <button onclick="showSection('tickets')">
                         مشاهده
                     </button>
 
                 </div>
-
 
                 <div class="quick-card">
 
@@ -185,15 +1283,10 @@
 
                     <div>
                         <b>سوالات متداول</b>
-
-                        <span>
-                            شاید پاسخ سوالت اینجا باشد
-                        </span>
+                        <span>شاید پاسخ سوالت اینجا باشد</span>
                     </div>
 
-                    <button
-                        onclick="showSection('faq')"
-                    >
+                    <button onclick="showSection('faq')">
                         مشاهده
                     </button>
 
@@ -202,220 +1295,126 @@
             </section>
 
 
-            <!-- =================================
-                 SUPPORT CATEGORIES
-            ================================== -->
+            <!-- SUPPORT CATEGORIES -->
 
             <section class="support-section">
 
                 <h2 class="section-title">
-                    بخش‌های پشتیبانی
+                    مرکز خدمات XLAND
                 </h2>
 
                 <p class="section-subtitle">
                     نوع درخواست خود را انتخاب کنید
                 </p>
 
-
                 <div class="support-grid">
 
+                    <article class="support-card" data-search="bug باگ گزارش خطا error crash مشکل خرابی">
 
-                    <!-- BUG -->
+                        <div class="support-icon">🐛</div>
+                        <div class="card-badge">01 / BUG REPORT</div>
 
-                    <article
-                        class="support-card"
-                        data-search="bug باگ گزارش خطا error crash مشکل خرابی"
-                    >
-
-                        <div class="support-icon">
-                            🐛
-                        </div>
-
-                        <div class="card-badge">
-                            BUG REPORT
-                        </div>
-
-                        <h3>
-                            گزارش باگ
-                        </h3>
+                        <h3>گزارش باگ</h3>
 
                         <p>
                             باگ یا خطایی در یکی از محصولات Xland پیدا کردی؟
                             اطلاعات دقیق آن را برای ما ارسال کن.
                         </p>
 
-                        <button
-                            onclick="openSupportForm('bug')"
-                        >
-                            گزارش باگ
-                            <span>→</span>
+                        <button onclick="openSupportForm('bug')">
+                            گزارش باگ <span>→</span>
                         </button>
 
                     </article>
 
 
-                    <!-- SUGGESTION -->
+                    <article class="support-card" data-search="suggestion پیشنهاد ایده feature قابلیت امکانات">
 
-                    <article
-                        class="support-card"
-                        data-search="suggestion پیشنهاد ایده feature قابلیت امکانات"
-                    >
+                        <div class="support-icon">💡</div>
+                        <div class="card-badge">02 / FEATURE REQUEST</div>
 
-                        <div class="support-icon">
-                            💡
-                        </div>
-
-                        <div class="card-badge">
-                            FEATURE REQUEST
-                        </div>
-
-                        <h3>
-                            پیشنهاد قابلیت
-                        </h3>
+                        <h3>پیشنهاد قابلیت</h3>
 
                         <p>
                             ایده‌ای برای بهتر شدن Xland داری؟
                             پیشنهادت را با ما به اشتراک بگذار.
                         </p>
 
-                        <button
-                            onclick="openSupportForm('suggestion')"
-                        >
-                            ارسال پیشنهاد
-                            <span>→</span>
+                        <button onclick="openSupportForm('suggestion')">
+                            ارسال پیشنهاد <span>→</span>
                         </button>
 
                     </article>
 
 
-                    <!-- GAME -->
+                    <article class="support-card" data-search="game بازی اجرا crash fps launcher endless road xland">
 
-                    <article
-                        class="support-card"
-                        data-search="game بازی اجرا crash fps launcher endless road xland"
-                    >
+                        <div class="support-icon">🎮</div>
+                        <div class="card-badge">03 / GAME SUPPORT</div>
 
-                        <div class="support-icon">
-                            🎮
-                        </div>
-
-                        <div class="card-badge">
-                            GAME SUPPORT
-                        </div>
-
-                        <h3>
-                            پشتیبانی بازی
-                        </h3>
+                        <h3>پشتیبانی بازی</h3>
 
                         <p>
                             در اجرای بازی، عملکرد، نصب یا امکانات بازی مشکل داری؟
                         </p>
 
-                        <button
-                            onclick="openSupportForm('game')"
-                        >
-                            پشتیبانی بازی
-                            <span>→</span>
+                        <button onclick="openSupportForm('game')">
+                            پشتیبانی بازی <span>→</span>
                         </button>
 
                     </article>
 
 
-                    <!-- WEBSITE -->
+                    <article class="support-card" data-search="website سایت وب page صفحه link لینک error مشکل">
 
-                    <article
-                        class="support-card"
-                        data-search="website سایت وب page صفحه link لینک error مشکل"
-                    >
+                        <div class="support-icon">🌐</div>
+                        <div class="card-badge">04 / WEBSITE</div>
 
-                        <div class="support-icon">
-                            🌐
-                        </div>
-
-                        <div class="card-badge">
-                            WEBSITE
-                        </div>
-
-                        <h3>
-                            مشکل سایت
-                        </h3>
+                        <h3>مشکل سایت</h3>
 
                         <p>
                             اگر یکی از صفحات یا امکانات Xland درست کار نمی‌کند،
                             گزارشش کن.
                         </p>
 
-                        <button
-                            onclick="openSupportForm('website')"
-                        >
-                            گزارش مشکل
-                            <span>→</span>
+                        <button onclick="openSupportForm('website')">
+                            گزارش مشکل <span>→</span>
                         </button>
 
                     </article>
 
 
-                    <!-- ACCOUNT -->
+                    <article class="support-card" data-search="account حساب کاربری login ورود password رمز profile پروفایل">
 
-                    <article
-                        class="support-card"
-                        data-search="account حساب کاربری login ورود password رمز profile پروفایل"
-                    >
+                        <div class="support-icon">🔐</div>
+                        <div class="card-badge">05 / ACCOUNT</div>
 
-                        <div class="support-icon">
-                            🔐
-                        </div>
-
-                        <div class="card-badge">
-                            ACCOUNT
-                        </div>
-
-                        <h3>
-                            حساب کاربری
-                        </h3>
+                        <h3>حساب کاربری</h3>
 
                         <p>
                             مشکلات ورود، حساب کاربری یا سرویس‌های Xland.
                         </p>
 
-                        <button
-                            onclick="openSupportForm('account')"
-                        >
-                            دریافت کمک
-                            <span>→</span>
+                        <button onclick="openSupportForm('account')">
+                            دریافت کمک <span>→</span>
                         </button>
 
                     </article>
 
 
-                    <!-- CONTACT -->
+                    <article class="support-card" data-search="contact تماس support پشتیبانی ارتباط message پیام">
 
-                    <article
-                        class="support-card"
-                        data-search="contact تماس support پشتیبانی ارتباط message پیام"
-                    >
+                        <div class="support-icon">💬</div>
+                        <div class="card-badge">06 / CONTACT</div>
 
-                        <div class="support-icon">
-                            💬
-                        </div>
-
-                        <div class="card-badge">
-                            CONTACT
-                        </div>
-
-                        <h3>
-                            تماس با پشتیبانی
-                        </h3>
+                        <h3>تماس با پشتیبانی</h3>
 
                         <p>
                             برای ارتباط با تیم Xland درخواست خود را ارسال کنید.
                         </p>
 
-                        <button
-                            onclick="openSupportForm('contact')"
-                        >
-                            تماس با ما
-                            <span>→</span>
+                        <button onclick="openSupportForm('contact')">
+                            تماس با ما <span>→</span>
                         </button>
 
                     </article>
@@ -427,24 +1426,17 @@
         </section>
 
 
-        <!-- =====================================
-             FAQ SECTION
-        ====================================== -->
+        <!-- FAQ -->
 
-        <section
-            id="faq"
-            class="page-section"
-        >
+        <section id="faq" class="page-section">
 
             <div class="internal-hero">
 
                 <span class="hero-badge">
-                    📚 XLAND KNOWLEDGE BASE
+                    📚 XLAND KNOWLEDGE BASE / 7.0
                 </span>
 
-                <h2>
-                    سوالات متداول
-                </h2>
+                <h2>سوالات متداول</h2>
 
                 <p>
                     قبل از ارسال Ticket شاید پاسخ سوالت همین‌جا باشد.
@@ -452,152 +1444,87 @@
 
             </div>
 
-
             <section class="faq-container">
 
-
                 <div class="faq-item">
-
                     <button class="faq-question">
-
-                        <span>
-                            چگونه یک Ticket ارسال کنم؟
-                        </span>
-
+                        <span>چگونه یک Ticket ارسال کنم؟</span>
                         <b>+</b>
-
                     </button>
-
                     <div class="faq-answer">
-
                         <p>
                             از بخش پشتیبانی نوع درخواست خود را انتخاب کنید،
                             فرم را کامل کنید و روی «ارسال درخواست» بزنید.
                             Ticket ID برای درخواست شما ساخته می‌شود.
                         </p>
-
                     </div>
-
                 </div>
 
-
                 <div class="faq-item">
-
                     <button class="faq-question">
-
-                        <span>
-                            Ticket ID چیست؟
-                        </span>
-
+                        <span>Ticket ID چیست؟</span>
                         <b>+</b>
-
                     </button>
-
                     <div class="faq-answer">
-
                         <p>
                             Ticket ID یک شناسه یکتا برای درخواست شماست.
-                            با استفاده از آن می‌توان در آینده درخواست را
-                            پیگیری کرد.
+                            با استفاده از آن می‌توان در آینده درخواست را پیگیری کرد.
                         </p>
-
                     </div>
-
                 </div>
 
-
                 <div class="faq-item">
-
                     <button class="faq-question">
-
-                        <span>
-                            وضعیت Open / Pending / Solved یعنی چه؟
-                        </span>
-
+                        <span>وضعیت Open / Pending / Solved یعنی چه؟</span>
                         <b>+</b>
-
                     </button>
-
                     <div class="faq-answer">
-
                         <p>
                             Open یعنی درخواست تازه ثبت شده،
                             Pending یعنی درخواست در حال بررسی است،
                             و Solved یعنی درخواست حل شده است.
                         </p>
-
                     </div>
-
                 </div>
 
-
                 <div class="faq-item">
-
                     <button class="faq-question">
-
-                        <span>
-                          ایا اطلاعات ثبت نام در سایت xland Hub توسط تیم xland محفوظ است ؟
-                        </span>
-
+                        <span>آیا اطلاعات ثبت‌نام در سایت Xland Hub محفوظ است؟</span>
                         <b>+</b>
-
                     </button>
-
                     <div class="faq-answer">
-
                         <p>
-                           بله تمام اطلاعات کاربران توسط تیم xland محفوظ است 
+                            امنیت اطلاعات کاربران برای XLAND اهمیت دارد.
+                            نحوه حفاظت از اطلاعات به سیاست‌های حریم خصوصی
+                            و زیرساخت‌های فعال سرویس بستگی دارد.
                         </p>
-
                     </div>
-
                 </div>
 
-
                 <div class="faq-item">
-
                     <button class="faq-question">
-
-                        <span>
-                            آیا می‌توانم درخواست خودم را ببینم؟
-                        </span>
-
+                        <span>آیا می‌توانم درخواست خودم را ببینم؟</span>
                         <b>+</b>
-
                     </button>
-
                     <div class="faq-answer">
-
                         <p>
                             بله. از بخش Ticket Center می‌توانی درخواست‌های
                             ذخیره‌شده در همین مرورگر را مشاهده و مدیریت کنی.
                         </p>
-
                     </div>
-
                 </div>
 
-
                 <div class="faq-item">
-
                     <button class="faq-question">
-
-                        <span>
-                           ایا تیم xland support 24 ساعته هستن
-                        </span>
-
+                        <span>آیا تیم Xland Support به‌صورت ۲۴ ساعته فعال است؟</span>
                         <b>+</b>
-
                     </button>
-
                     <div class="faq-answer">
-
                         <p>
-                           بله تیم ما 24 ساعته است و هر وقت و هر زمان به تیکت شما پاسخ میدهند
+                            می‌توانی درخواست خود را در هر زمان ثبت کنی.
+                            زمان پاسخ‌گویی به وضعیت تیم پشتیبانی بستگی دارد.
                         </p>
-
                     </div>
-
                 </div>
 
             </section>
@@ -605,24 +1532,17 @@
         </section>
 
 
-        <!-- =====================================
-             TICKETS SECTION
-        ====================================== -->
+        <!-- TICKETS -->
 
-        <section
-            id="tickets"
-            class="page-section"
-        >
+        <section id="tickets" class="page-section">
 
             <div class="internal-hero">
 
                 <span class="hero-badge">
-                    🎫 XLAND TICKET CENTER 6.2
+                    🎫 XLAND TICKET CENTER / 7.0
                 </span>
 
-                <h2>
-                    Ticket Center
-                </h2>
+                <h2>Ticket Center</h2>
 
                 <p>
                     وضعیت درخواست‌های ثبت‌شده خود را مشاهده و مدیریت کنید.
@@ -630,107 +1550,72 @@
 
             </div>
 
-
             <section class="ticket-dashboard">
-
 
                 <div class="ticket-toolbar">
 
-                    <button
-                        class="ticket-action-btn"
-                        id="refreshTickets"
-                    >
+                    <button class="ticket-action-btn" id="refreshTickets">
                         🔄 بروزرسانی
                     </button>
 
-                  <button
-                      class="ticket-action-btn"
-                      onclick="openSupportForm('contact')"
->
-                      ➕ Ticket جدید
-              </button>
+                    <button
+                        class="ticket-action-btn"
+                        onclick="openSupportForm('contact')"
+                    >
+                        ➕ Ticket جدید
+                    </button>
 
                 </div>
-
 
                 <div class="ticket-stats">
 
                     <div class="stat-card">
-
                         <span>📂</span>
-
                         <div>
                             <small>Open</small>
                             <strong id="openCount">0</strong>
                         </div>
-
                     </div>
 
-
                     <div class="stat-card">
-
                         <span>⏳</span>
-
                         <div>
                             <small>Pending</small>
                             <strong id="pendingCount">0</strong>
                         </div>
-
                     </div>
 
-
                     <div class="stat-card">
-
                         <span>✅</span>
-
                         <div>
                             <small>Solved</small>
                             <strong id="solvedCount">0</strong>
                         </div>
-
                     </div>
 
-
                     <div class="stat-card">
-
                         <span>🎫</span>
-
                         <div>
                             <small>Total</small>
                             <strong id="totalCount">0</strong>
                         </div>
-
                     </div>
 
                 </div>
 
+                <div id="ticketsList" class="tickets-list"></div>
 
-                <div
-                    id="ticketsList"
-                    class="tickets-list"
-                ></div>
+                <div id="emptyTickets" class="empty-tickets">
 
+                    <div>🎫</div>
 
-                <div
-                    id="emptyTickets"
-                    class="empty-tickets"
-                >
-
-                    <div>
-                        🎫
-                    </div>
-
-                    <h3>
-                        هنوز Ticketای ثبت نشده
-                    </h3>
+                    <h3>هنوز Ticketای ثبت نشده</h3>
 
                     <p>
                         اولین درخواست پشتیبانی خودت را ایجاد کن.
                     </p>
 
-                    <button
-                        onclick="showSection('support')"
-                    >
+                    <button onclick="showSection('support')">
                         ایجاد Ticket
                     </button>
 
@@ -743,291 +1628,137 @@
     </main>
 
 
-    <!-- =========================================
-         SUPPORT FORM MODAL
-    ========================================== -->
+    <!-- SUPPORT FORM MODAL -->
 
-    <div
-        id="supportFormModal"
-        class="modal"
-    >
+    <div id="supportFormModal" class="modal">
 
         <div class="modal-backdrop"></div>
-
 
         <div class="form-container">
 
             <div class="form-header">
 
                 <div>
-
-                    <span>
-                        XLAND SUPPORT 6.2
-                    </span>
-
-                    <h2 id="formTitle">
-                        درخواست پشتیبانی
-                    </h2>
-
+                    <span>XLAND SUPPORT / 7.0</span>
+                    <h2 id="formTitle">درخواست پشتیبانی</h2>
                 </div>
 
-
-                <button
-                    id="closeForm"
-                    class="close-form"
-                >
-                    ✕
-                </button>
+                <button id="closeForm" class="close-form">✕</button>
 
             </div>
 
-
             <form id="supportForm">
-
 
                 <div class="form-row">
 
                     <div class="form-group">
-
-                        <label for="supportName">
-                            نام
-                        </label>
-
+                        <label for="supportName">نام</label>
                         <input
                             type="text"
                             id="supportName"
                             placeholder="نام شما"
                             required
                         >
-
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="supportEmail">
-                            ایمیل
-                        </label>
-
+                        <label for="supportEmail">ایمیل</label>
                         <input
                             type="email"
                             id="supportEmail"
                             placeholder="example@email.com"
                             required
                         >
-
                     </div>
 
                 </div>
 
-
-                <!-- GAME FIELDS -->
-
-                <div
-                    id="gameFields"
-                    class="dynamic-fields"
-                >
+                <div id="gameFields" class="dynamic-fields">
 
                     <div class="form-row">
 
                         <div class="form-group">
-
-                            <label for="gameName">
-                                نام بازی
-                            </label>
-
+                            <label for="gameName">نام بازی</label>
                             <select id="gameName">
-
-                                <option value="">
-                                    انتخاب بازی
-                                </option>
-
-                                <option value="Endless Road">
-                                    Endless Road
-                                </option>
-
-                                <option value="Xland Game">
-                                    Xland Game
-                                </option>
-
-                                <option value="Other">
-                                    بازی دیگر
-                                </option>
-
+                                <option value="">انتخاب بازی</option>
+                                <option value="Endless Road">Endless Road</option>
+                                <option value="Xland Game">Xland Game</option>
+                                <option value="Other">بازی دیگر</option>
                             </select>
-
                         </div>
 
-
                         <div class="form-group">
-
-                            <label for="gameVersion">
-                                نسخه بازی
-                            </label>
-
+                            <label for="gameVersion">نسخه بازی</label>
                             <select id="gameVersion">
-
-                                <option value="">
-                                    انتخاب نسخه
-                                </option>
-
-                                <option value="Latest">
-                                    Latest
-                                </option>
-
-                                <option value="1.0">
-                                    1.0
-                                </option>
-
-                                <option value="1.1">
-                                    1.1
-                                </option>
-
-                                <option value="2.0">
-                                    2.0
-                                </option>
-
+                                <option value="">انتخاب نسخه</option>
+                                <option value="Latest">Latest</option>
+                                <option value="1.0">1.0</option>
+                                <option value="1.1">1.1</option>
+                                <option value="2.0">2.0</option>
                             </select>
-
                         </div>
 
                     </div>
 
                 </div>
 
-
-                <!-- BUG FIELDS -->
-
-                <div
-                    id="bugFields"
-                    class="dynamic-fields"
-                >
+                <div id="bugFields" class="dynamic-fields">
 
                     <div class="form-row">
 
                         <div class="form-group">
-
-                            <label for="bugPriority">
-                                اولویت
-                            </label>
-
+                            <label for="bugPriority">اولویت</label>
                             <select id="bugPriority">
-
-                                <option value="Low">
-                                    Low
-                                </option>
-
-                                <option value="Normal" selected>
-                                    Normal
-                                </option>
-
-                                <option value="High">
-                                    High
-                                </option>
-
-                                <option value="Critical">
-                                    Critical
-                                </option>
-
+                                <option value="Low">Low</option>
+                                <option value="Normal" selected>Normal</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical</option>
                             </select>
-
                         </div>
 
-
                         <div class="form-group">
-
-                            <label for="platform">
-                                سیستم
-                            </label>
-
+                            <label for="platform">سیستم</label>
                             <select id="platform">
-
-                                <option value="">
-                                    انتخاب سیستم
-                                </option>
-
-                                <option value="Windows">
-                                    Windows
-                                </option>
-
-                                <option value="Linux">
-                                    Linux
-                                </option>
-
-                                <option value="macOS">
-                                    macOS
-                                </option>
-
-                                <option value="Android">
-                                    Android
-                                </option>
-
-                                <option value="iOS">
-                                    iOS
-                                </option>
-
-                                <option value="Other">
-                                    Other
-                                </option>
-
+                                <option value="">انتخاب سیستم</option>
+                                <option value="Windows">Windows</option>
+                                <option value="Linux">Linux</option>
+                                <option value="macOS">macOS</option>
+                                <option value="Android">Android</option>
+                                <option value="iOS">iOS</option>
+                                <option value="Other">Other</option>
                             </select>
-
                         </div>
 
                     </div>
 
                 </div>
-
 
                 <div class="form-group">
-
-                    <label for="supportSubject">
-                        موضوع
-                    </label>
-
+                    <label for="supportSubject">موضوع</label>
                     <input
                         type="text"
                         id="supportSubject"
                         placeholder="موضوع درخواست"
                         required
                     >
-
                 </div>
 
-
                 <div class="form-group">
-
-                    <label for="supportMessage">
-                        توضیحات
-                    </label>
-
+                    <label for="supportMessage">توضیحات</label>
                     <textarea
                         id="supportMessage"
                         placeholder="مشکل یا درخواست خود را کامل توضیح دهید..."
                         required
                     ></textarea>
-
                 </div>
-
 
                 <div class="backend-note">
-
-                    🛡️
-                    اطلاعات این درخواست در نسخه 5.3
-                    فعلاً به صورت محلی ذخیره می‌شود.
-
+                    xland hub 2026
                 </div>
 
-
-                <button
-                    type="submit"
-                    class="submit-support"
-                >
-
+                <button type="submit" class="submit-support">
                     🚀 ایجاد Ticket
-
                 </button>
-
 
             </form>
 
@@ -1036,106 +1767,57 @@
     </div>
 
 
-    <!-- =========================================
-         TICKET DETAILS MODAL
-    ========================================== -->
+    <!-- TICKET DETAILS MODAL -->
 
-    <div
-        id="ticketDetailsModal"
-        class="modal"
-    >
+    <div id="ticketDetailsModal" class="modal">
 
-        <div
-            class="modal-backdrop ticket-details-backdrop"
-        ></div>
-
+        <div class="modal-backdrop ticket-details-backdrop"></div>
 
         <div class="ticket-details-container">
-
 
             <div class="ticket-details-header">
 
                 <div>
-
-                    <span>
-                        XLAND TICKET 6.2
-                    </span>
-
-                    <h2>
-                        جزئیات Ticket
-                    </h2>
-
+                    <span>XLAND TICKET / 7.0</span>
+                    <h2>جزئیات Ticket</h2>
                 </div>
 
-
-                <button
-                    id="closeTicketDetails"
-                    class="close-form"
-                >
-                    ✕
-                </button>
+                <button id="closeTicketDetails" class="close-form">✕</button>
 
             </div>
 
-
-            <div
-                id="ticketDetailsContent"
-                class="ticket-details-content"
-            ></div>
-
+            <div id="ticketDetailsContent" class="ticket-details-content"></div>
 
         </div>
 
     </div>
 
 
-    <!-- =========================================
-         DELETE CONFIRM MODAL
-    ========================================== -->
+    <!-- DELETE MODAL -->
 
-    <div
-        id="deleteTicketModal"
-        class="modal"
-    >
+    <div id="deleteTicketModal" class="modal">
 
-        <div
-            class="modal-backdrop delete-ticket-backdrop"
-        ></div>
-
+        <div class="modal-backdrop delete-ticket-backdrop"></div>
 
         <div class="confirm-container">
 
-            <div class="confirm-icon">
-                🗑️
-            </div>
+            <div class="confirm-icon">🗑️</div>
 
-            <h2>
-                حذف Ticket؟
-            </h2>
+            <h2>حذف Ticket؟</h2>
 
             <p>
                 این Ticket از localStorage این مرورگر حذف خواهد شد.
             </p>
 
-            <div
-                id="deleteTicketId"
-                class="confirm-ticket-id"
-            ></div>
-
+            <div id="deleteTicketId" class="confirm-ticket-id"></div>
 
             <div class="confirm-actions">
 
-                <button
-                    id="cancelDeleteTicket"
-                    class="confirm-cancel"
-                >
+                <button id="cancelDeleteTicket" class="confirm-cancel">
                     انصراف
                 </button>
 
-                <button
-                    id="confirmDeleteTicket"
-                    class="confirm-delete"
-                >
+                <button id="confirmDeleteTicket" class="confirm-delete">
                     🗑️ حذف Ticket
                 </button>
 
@@ -1146,66 +1828,36 @@
     </div>
 
 
-    <!-- =========================================
-         TOAST
-    ========================================== -->
+    <!-- TOAST -->
 
-    <div
-        id="toast"
-        class="toast"
-    ></div>
+    <div id="toast" class="toast"></div>
 
 
-    <!-- =========================================
-         FOOTER
-    ========================================== -->
+    <!-- FOOTER -->
 
     <footer class="support-footer">
 
-        <h3>
-            XLAND SUPPORT
-        </h3>
+        <h3>XLAND SUPPORT</h3>
 
         <p>
-            Xland Support Center 6.2
-            — Developer & Support Center
+            XLAND Support Center 7.0 — Next Generation Support Experience
         </p>
 
         <div>
 
-            <button
-                onclick="showSection('support')"
-            >
-                Support
-            </button>
-
-            <button
-                onclick="showSection('faq')"
-            >
-                FAQ
-            </button>
-
-            <button
-                onclick="showSection('tickets')"
-            >
-                Tickets
-            </button>
+            <button onclick="showSection('support')">Support</button>
+            <button onclick="showSection('faq')">FAQ</button>
+            <button onclick="showSection('tickets')">Tickets</button>
 
         </div>
 
-        <a href="index.html">
-            ← بازگشت به صفحه اصلی
-        </a>
+        <a href="index.html">← بازگشت به صفحه اصلی</a>
 
     </footer>
 
-
 </div>
-
 
 <script src="support.js"></script>
 
 </body>
-
 </html>
-

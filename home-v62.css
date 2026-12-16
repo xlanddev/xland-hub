@@ -1199,3 +1199,657 @@ button[onclick*="addComment"]:hover {
         0 12px 32px rgba(37, 141, 255, 0.32),
         0 0 28px rgba(67, 233, 154, 0.20) !important;
 }
+
+/* =====================================================
+   XLAND HUB 7.0 — CINEMATIC NEW EXPERIENCE
+   OLD MODE REMAINS UNCHANGED
+===================================================== */
+
+body.xland-new-mode {
+    scroll-behavior: smooth;
+}
+
+/* HERO */
+
+body.xland-new-mode .xland-home-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 75% 45%, rgba(0, 180, 255, .13), transparent 38%),
+        radial-gradient(ellipse at 20% 80%, rgba(125, 65, 255, .13), transparent 42%),
+        #050914;
+    border: 1px solid rgba(90, 180, 255, .13);
+    border-radius: 28px;
+    margin: 25px auto;
+    padding: 90px 7%;
+}
+
+body.xland-new-mode .hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 720px;
+    animation: xlandHeroEnter 1s ease both;
+}
+
+body.xland-new-mode .hero-glow {
+    position: absolute;
+    z-index: -1;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(85px);
+    pointer-events: none;
+    animation: xlandGlow 9s ease-in-out infinite alternate;
+}
+
+body.xland-new-mode .hero-glow-1 {
+    top: 5%;
+    right: 8%;
+    background: rgba(0, 145, 255, .18);
+}
+
+body.xland-new-mode .hero-glow-2 {
+    bottom: -10%;
+    left: 10%;
+    background: rgba(125, 55, 255, .16);
+    animation-delay: -4s;
+}
+
+body.xland-new-mode .hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .16;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(100, 180, 255, .13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 180, 255, .13) 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* BADGE */
+
+body.xland-new-mode .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid rgba(0, 200, 255, .28);
+    border-radius: 30px;
+    background: rgba(0, 160, 255, .08);
+    color: #8ceaff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    backdrop-filter: blur(12px);
+}
+
+body.xland-new-mode .hero-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00f0b5;
+    box-shadow: 0 0 12px #00f0b5;
+    animation: xlandPulse 1.7s infinite;
+}
+
+body.xland-new-mode .hero-badge-tag {
+    color: #a7b6ce;
+    font-size: 9px;
+}
+
+/* ANIMATED XLAND LOGO */
+
+body.xland-new-mode .xland-live-logo {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin: 30px 0 12px;
+    font-size: clamp(54px, 9vw, 100px);
+    font-weight: 1000;
+    line-height: 1;
+    letter-spacing: -5px;
+}
+
+body.xland-new-mode .xland-logo-x {
+    color: #fff;
+    text-shadow:
+        0 0 12px rgba(0, 190, 255, .9),
+        0 0 35px rgba(0, 130, 255, .65);
+    animation: xlandLogoGlow 3s ease-in-out infinite alternate;
+}
+
+body.xland-new-mode .xland-logo-rest {
+    background: linear-gradient(
+        100deg,
+        #00d9ff,
+        #8b7bff,
+        #00f0bd,
+        #00d9ff
+    );
+    background-size: 300% 100%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: xlandGradient 6s linear infinite;
+}
+
+body.xland-new-mode .xland-logo-line {
+    width: 5px;
+    height: 55px;
+    margin-left: 14px;
+    border-radius: 10px;
+    background: linear-gradient(#00eaff, #765cff);
+    box-shadow: 0 0 20px rgba(0, 210, 255, .6);
+}
+
+/* HERO TITLE */
+
+body.xland-new-mode .xland-home-hero .hero-content h1 {
+    margin: 18px 0;
+    color: #f5f8ff;
+    font-size: clamp(35px, 5.5vw, 65px);
+    font-weight: 950;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+body.xland-new-mode .xland-home-hero .hero-content h1 span {
+    background: linear-gradient(90deg, #00d9ff, #8e79ff, #00efc0);
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    background-size: 200% auto;
+    animation: xlandGradient 5s linear infinite;
+}
+
+body.xland-new-mode .xland-home-hero .hero-content > p {
+    max-width: 560px;
+    color: #aab8ce;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* BUTTONS */
+
+body.xland-new-mode .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+body.xland-new-mode .hero-btn {
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 0 23px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+body.xland-new-mode .hero-btn:hover {
+    transform: translateY(-4px);
+}
+
+body.xland-new-mode .xland-explore-btn {
+    position: relative;
+    overflow: hidden;
+    color: #03101b;
+    background: linear-gradient(100deg, #00d9ff, #8d83ff);
+    box-shadow: 0 0 25px rgba(0, 180, 255, .25);
+}
+
+body.xland-new-mode .xland-explore-btn::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -80%;
+    width: 45%;
+    height: 200%;
+    background: rgba(255,255,255,.35);
+    transform: rotate(25deg);
+    transition: left .6s ease;
+}
+
+body.xland-new-mode .xland-explore-btn:hover::before {
+    left: 130%;
+}
+
+body.xland-new-mode .explore-arrow {
+    font-size: 20px;
+}
+
+body.xland-new-mode .hero-btn.secondary {
+    color: #d8e7ff;
+    border: 1px solid rgba(130, 180, 255, .25);
+    background: rgba(255,255,255,.045);
+    backdrop-filter: blur(10px);
+}
+
+body.xland-new-mode .hero-btn.secondary:hover {
+    border-color: #00d9ff;
+    box-shadow: 0 0 20px rgba(0, 190, 255, .13);
+}
+
+/* STATS */
+
+body.xland-new-mode .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 48px;
+}
+
+body.xland-new-mode .hero-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #91a5c0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+body.xland-new-mode .hero-stat strong {
+    font-size: 22px;
+}
+
+/* DECORATIVE ELEMENTS */
+
+body.xland-new-mode .hero-x {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(0, 190, 255, .045);
+    font-size: clamp(240px, 38vw, 500px);
+    font-weight: 1000;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+body.xland-new-mode .hero-orbit {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    width: 370px;
+    height: 370px;
+    border: 1px solid rgba(0, 195, 255, .15);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+body.xland-new-mode .hero-orbit-two {
+    width: 470px;
+    height: 470px;
+    border-color: rgba(130, 100, 255, .1);
+}
+
+body.xland-new-mode .hero-floating-label {
+    position: absolute;
+    z-index: 2;
+    padding: 12px 16px;
+    border: 1px solid rgba(120, 190, 255, .2);
+    border-radius: 10px;
+    background: rgba(8, 20, 40, .65);
+    color: #a9c9e8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    backdrop-filter: blur(12px);
+    animation: xlandFloat 5s ease-in-out infinite;
+}
+
+body.xland-new-mode .floating-label-one {
+    top: 26%;
+    right: 12%;
+}
+
+body.xland-new-mode .floating-label-one span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #00edb1;
+    box-shadow: 0 0 10px #00edb1;
+}
+
+body.xland-new-mode .floating-label-two {
+    right: 20%;
+    bottom: 22%;
+    animation-delay: -2.5s;
+}
+
+body.xland-new-mode .hero-scroll-indicator {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #7288a5;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transform: translateX(-50%);
+}
+
+body.xland-new-mode .hero-scroll-indicator b {
+    color: #00d9ff;
+    font-size: 20px;
+    animation: xlandScroll 1.5s infinite;
+}
+
+/* PROJECTS */
+
+body.xland-new-mode .xland-projects {
+    position: relative;
+    padding: 75px 20px;
+    overflow: hidden;
+}
+
+body.xland-new-mode .projects-title {
+    color: #f3f7ff;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 950;
+    text-align: center;
+}
+
+body.xland-new-mode .projects-subtitle {
+    color: #91a5c0;
+    text-align: center;
+    margin: 12px 0 40px;
+}
+
+body.xland-new-mode .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+body.xland-new-mode .projects-grid .project-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 330px;
+    padding: 25px;
+    border: 1px solid rgba(115, 175, 255, .16);
+    border-radius: 19px;
+    background:
+        linear-gradient(145deg, rgba(18, 34, 62, .88), rgba(7, 13, 27, .96));
+    box-shadow: 0 12px 35px rgba(0,0,0,.18);
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+body.xland-new-mode .projects-grid .project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00d9ff, transparent);
+    opacity: .7;
+}
+
+body.xland-new-mode .projects-grid .project-card:hover {
+    transform: translateY(-9px);
+    border-color: rgba(0, 210, 255, .55);
+    box-shadow: 0 20px 45px rgba(0, 130, 255, .12);
+}
+
+body.xland-new-mode .project-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+body.xland-new-mode .projects-grid .project-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(0, 190, 255, .2);
+    border-radius: 14px;
+    background: rgba(0, 160, 255, .1);
+    font-size: 25px;
+}
+
+body.xland-new-mode .projects-grid .project-type {
+    color: #62cfff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+body.xland-new-mode .project-card-number {
+    margin-top: 24px;
+    color: #637d9e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+body.xland-new-mode .projects-grid .project-card h3 {
+    margin: 9px 0;
+    color: #f4f8ff;
+    font-size: 22px;
+    font-weight: 950;
+}
+
+body.xland-new-mode .projects-grid .project-card p {
+    flex: 1;
+    color: #9eafc7;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+body.xland-new-mode .projects-grid .project-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 13px 15px;
+    border: 1px solid rgba(0, 190, 255, .23);
+    border-radius: 10px;
+    color: #8beaff;
+    background: rgba(0, 160, 255, .07);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background .25s ease, color .25s ease;
+}
+
+body.xland-new-mode .projects-grid .project-button:hover {
+    color: #04111c;
+    background: #00d9ff;
+}
+
+/* SCROLL REVEAL */
+
+body.xland-new-mode .reveal-card {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .65s ease, transform .65s ease;
+}
+
+body.xland-new-mode .reveal-card.xland-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ANIMATIONS */
+
+@keyframes xlandHeroEnter {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes xlandGlow {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to { transform: translate3d(-25px,20px,0) scale(1.12); }
+}
+
+@keyframes xlandPulse {
+    50% { opacity: .45; box-shadow: 0 0 3px #00f0b5; }
+}
+
+@keyframes xlandLogoGlow {
+    from { text-shadow: 0 0 10px rgba(0,190,255,.6); }
+    to { text-shadow: 0 0 25px rgba(0,190,255,1), 0 0 45px rgba(90,90,255,.5); }
+}
+
+@keyframes xlandGradient {
+    to { background-position: 200% center; }
+}
+
+@keyframes xlandFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes xlandScroll {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    body.xland-new-mode .xland-home-hero {
+        min-height: 650px;
+    }
+
+    body.xland-new-mode .hero-x {
+        right: -5%;
+        opacity: .6;
+    }
+
+    body.xland-new-mode .hero-orbit,
+    body.xland-new-mode .hero-floating-label {
+        opacity: .45;
+    }
+
+    body.xland-new-mode .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    body.xland-new-mode .xland-home-hero {
+        min-height: 680px;
+        padding: 65px 22px 85px;
+        border-radius: 18px;
+    }
+
+    body.xland-new-mode .xland-live-logo {
+        font-size: 58px;
+        letter-spacing: -3px;
+    }
+
+    body.xland-new-mode .xland-logo-line {
+        height: 35px;
+        margin-left: 7px;
+    }
+
+    body.xland-new-mode .xland-home-hero .hero-content h1 {
+        font-size: 38px;
+    }
+
+    body.xland-new-mode .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body.xland-new-mode .hero-btn {
+        width: 100%;
+    }
+
+    body.xland-new-mode .hero-stats {
+        gap: 16px;
+    }
+
+    body.xland-new-mode .hero-stat {
+        font-size: 8px;
+    }
+
+    body.xland-new-mode .hero-x,
+    body.xland-new-mode .hero-orbit,
+    body.xland-new-mode .hero-floating-label {
+        display: none;
+    }
+
+    body.xland-new-mode .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.xland-new-mode .xland-projects {
+        padding: 50px 12px;
+    }
+}
+
+/* REDUCED MOTION / PERFORMANCE */
+
+@media (prefers-reduced-motion: reduce) {
+    body.xland-new-mode *,
+    body.xland-new-mode *::before,
+    body.xland-new-mode *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    body.xland-new-mode .reveal-card {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+body.xland-new-mode .xland-legacy-hero {
+    display: none !important;
+}
+
+/* =========================================
+   XLAND 7.0 - NEW MODE DECORATIONS
+========================================= */
+
+/* Hide modern floating decorations in OLD mode */
+body:not(.xland-new-mode) .hero-floating-label,
+body:not(.xland-new-mode) .hero-scroll-indicator,
+body:not(.xland-new-mode) .hero-orbit,
+body:not(.xland-new-mode) .hero-glow,
+body:not(.xland-new-mode) .hero-grid,
+body:not(.xland-new-mode) .hero-x {
+    display: none !important;
+}
+
+/* Show decorations in NEW mode */
+body.xland-new-mode .hero-floating-label,
+body.xland-new-mode .hero-scroll-indicator,
+body.xland-new-mode .hero-orbit,
+body.xland-new-mode .hero-glow,
+body.xland-new-mode .hero-grid,
+body.xland-new-mode .hero-x {
+    display: block;
+}

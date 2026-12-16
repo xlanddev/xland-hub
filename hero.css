@@ -628,3 +628,151 @@
     }
 
 }
+
+
+/* =========================================
+   XLAND LOGO - PREMIUM NEON STYLE
+   Works in OLD and NEW modes
+========================================= */
+
+.xland-live-logo {
+    display: inline-flex !important;
+    align-items: center;
+    position: relative;
+    gap: 0;
+    margin: 24px 0;
+    font-family: Arial, sans-serif;
+    font-size: clamp(64px, 10vw, 112px);
+    font-weight: 950;
+    letter-spacing: -7px;
+    line-height: 1;
+    isolation: isolate;
+}
+
+.xland-logo-x {
+    color: #00eaff !important;
+    text-shadow:
+        0 0 8px rgba(0, 234, 255, .9),
+        0 0 22px rgba(0, 234, 255, .75),
+        0 0 50px rgba(0, 234, 255, .45);
+}
+
+.xland-logo-rest {
+    background: linear-gradient(
+        110deg,
+        #ffffff 5%,
+        #c8faff 35%,
+        #00d9ff 70%,
+        #8b5cff 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    filter: drop-shadow(0 0 14px rgba(0, 210, 255, .3));
+}
+
+.xland-logo-line {
+    position: absolute;
+    left: 2%;
+    right: 0;
+    bottom: -13px;
+    height: 3px;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00eaff,
+        #8b5cff,
+        transparent
+    );
+    box-shadow: 0 0 14px #00dfff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .xland-live-logo {
+        font-size: 64px;
+        letter-spacing: -4px;
+    }
+}
+
+
+/* Separate Hero Badge and XLAND Logo */
+
+
+/* RIGHT ALIGNED HERO BADGE & LOGO */
+
+.hero-badge {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    text-align: right !important;
+    width: fit-content;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    gap: 8px !important;
+    margin-bottom: 22px !important;
+}
+
+.hero-badge-tag {
+    display: inline-block !important;
+    margin: 0 !important;
+}
+
+.xland-live-logo {
+    display: flex !important;
+    justify-content: flex-end !important;
+    width: fit-content;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    direction: ltr;
+    margin-top: 0 !important;
+    margin-bottom: 28px !important;
+}
+
+
+/* =====================================
+   XLAND HERO - CENTER ALIGNMENT
+===================================== */
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+.hero-badge {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    width: fit-content;
+    margin: 0 auto 22px !important;
+}
+
+.hero-badge-tag {
+    display: inline-block !important;
+    margin: 0 !important;
+}
+
+.xland-live-logo {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: fit-content;
+    margin: 0 auto 28px !important;
+    direction: ltr;
+    text-align: center !important;
+}
+
+.hero-content h1,
+.hero-content p {
+    text-align: center !important;
+}
+
+.hero-buttons,
+.hero-stats {
+    justify-content: center !important;
+}

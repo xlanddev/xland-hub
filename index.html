@@ -19,6 +19,8 @@
     <link rel="stylesheet" href="xland-mobile.css">
     <link rel="stylesheet" href="home-v62.css">
     <link rel="stylesheet" href="ask-xland.css">
+    <link rel="stylesheet" href="xland-experience.css">
+    <link rel="stylesheet" href="xland-style-coment.css">
 
     <!-- XLAND AI COPILOT -->
     <link rel="stylesheet" href="xland-ai-copilot.css">
@@ -718,6 +720,8 @@
     }
 }
 
+
+
     </style>
 </head>
 
@@ -945,6 +949,15 @@
                         </span>
                     </a>
 
+                    <a href="winland.html" class="xland-dropdown-item">
+                        <span class="xland-dropdown-icon">🪟</span>
+
+                        <span class="xland-dropdown-info">
+                            <span class="xland-dropdown-name">winland</span>
+                            <span class="xland-dropdown-description">winland os</span>
+                        </span>
+                    </a>
+
                     <div class="xland-dropdown-footer">
                         <a href="xland-script.html" class="xland-dropdown-viewall">
                             🚀 Open Developer Center →
@@ -955,6 +968,7 @@
             </div>
         </div>
 
+        
         <!-- XLAND AI -->
 
         <a
@@ -981,6 +995,28 @@
 
     </nav>
 
+    <!-- FLOATING XLAND EXPERIENCE SWITCH -->
+
+<div class="xland-floating-experience" id="xlandExperienceSwitch">
+
+    <span class="xland-experience-label">
+        EXPERIENCE
+    </span>
+
+    <div class="xland-experience-options">
+
+        <button type="button" data-experience="old">
+            OLD
+        </button>
+
+        <button type="button" data-experience="new">
+            ✦ NEW
+        </button>
+
+    </div>
+
+</div>
+
     <!-- MOBILE BACKDROP -->
 
     <div class="xland-mobile-backdrop" id="xlandMobileBackdrop"></div>
@@ -1000,6 +1036,20 @@
         </div>
 
         <div class="xland-mobile-links">
+
+            <div class="xland-mobile-section">
+    XLAND EXPERIENCE
+</div>
+
+<div class="xland-experience-switch">
+    <button type="button" data-experience="old">
+        OLD
+    </button>
+
+    <button type="button" data-experience="new">
+        ✦ NEW
+    </button>
+</div>
 
             <a href="rules.html" class="xland-mobile-link">📜 قوانین Xland</a>
             <a href="news.html" class="xland-mobile-link">📰 News Xland</a>
@@ -1022,6 +1072,7 @@
             <a href="downloads.html" class="xland-mobile-link">🏪 xland downlaods</a>
             <a href="xland-map-server.html" class="xland-mobile-link">🌎 xland server</a>
             <a href="XLANG.html" class="xland-mobile-link">🌎 XLANG developer code</a>
+            <a href="winland.html" class="xland-mobile-link">🪟 Winland OS</a>
 
             <div class="xland-mobile-section">
                 AI
@@ -1083,68 +1134,86 @@
     </div>
 
     <!-- =========================================
-         XLAND 6.2 HERO
+         XLAND 7.0 HERO
     ========================================= -->
 
-    <section class="xland-home-hero">
+    <section class="xland-home-hero xland-modern-hero">
 
-        <div class="hero-glow hero-glow-1"></div>
-        <div class="hero-glow hero-glow-2"></div>
-        <div class="hero-grid"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-grid"></div>
 
-        <div class="hero-content">
+    <div class="hero-content">
 
-            <div class="hero-badge">
-                ✦ XLAND HUB 6.2
+        <div class="hero-badge">
+            <span class="hero-live-dot"></span>
+            XLAND HUB 7.0
+            <span class="hero-badge-tag">NEXT GENERATION</span>
+        </div>
+
+        <div class="xland-live-logo">
+            <span class="xland-logo-x">X</span><span class="xland-logo-rest">LAND</span>
+            <div class="xland-logo-line"></div>
+        </div>
+
+        <h1>
+            THE FUTURE<br>
+            STARTS <span>HERE.</span>
+        </h1>
+
+        <p>
+            Discover the world of XLAND.
+            Games, operating systems, programming tools
+            and technology — all in one ecosystem.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="hero-btn primary xland-explore-btn">
+                <span>EXPLORE XLAND</span>
+                <span class="explore-arrow">↗</span>
+            </a>
+
+            <a href="support.html" class="hero-btn secondary">
+                🛠️ XLAND SUPPORT
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <strong>🎮</strong>
+                <span>GAMES</span>
             </div>
-
-            <h1>
-                WELCOME TO
-                <span>XLAND</span>
-            </h1>
-
-            <p>
-                Your gateway to Xland games,
-                projects, technology and more.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="xland.html" class="hero-btn primary">
-                    🎮 Explore Xland Game
-                </a>
-
-                <a href="support.html" class="hero-btn secondary">
-                    🛠️ Xland Support
-                </a>
-
+            <div class="hero-stat">
+                <strong>⚙️</strong>
+                <span>TECHNOLOGY</span>
             </div>
-
-            <div class="hero-stats">
-
-                <div class="hero-stat">
-                    <strong>🎮</strong>
-                    <span>Xland Games</span>
-                </div>
-
-                <div class="hero-stat">
-                    <strong>⚙️</strong>
-                    <span>Xland Projects</span>
-                </div>
-
-                <div class="hero-stat">
-                    <strong>🚀</strong>
-                    <span>Active Development</span>
-                </div>
-
+            <div class="hero-stat">
+                <strong>🚀</strong>
+                <span>INNOVATION</span>
             </div>
         </div>
 
-        <div class="hero-x">
-            X
-        </div>
+    </div>
 
-    </section>
+    <div class="hero-x">X</div>
+
+    <div class="hero-orbit hero-orbit-one"></div>
+    <div class="hero-orbit hero-orbit-two"></div>
+
+    <div class="hero-floating-label floating-label-one">
+        <span></span> BUILD THE FUTURE
+    </div>
+
+    <div class="hero-floating-label floating-label-two">
+        XLAND ECOSYSTEM / 7.0
+    </div>
+
+    <a href="#projects" class="hero-scroll-indicator">
+        <span>SCROLL TO EXPLORE</span>
+        <b>↓</b>
+    </a>
+
+</section>
 
     <!-- =========================================
          XLAND AI COPILOT
@@ -1347,50 +1416,120 @@
          BANNER SLIDER
     ========================================= -->
 
-    <div class="banner-slider">
+<!-- =========================================
+     XLAND ADS 2.0 — CINEMATIC ADVERTISING
+========================================= -->
 
-        <button class="banner-btn prev">
-            ❮
-        </button>
+<!-- =========================================
+     XLAND ADS 3.0 — CINEMATIC MEDIUM
+========================================= -->
 
-        <div class="banner-content">
+<section class="banner-slider" id="xlandBanner" aria-label="تبلیغات XLAND">
 
-            <h2 id="banner-title"></h2>
-            <p id="banner-text"></p>
+    <div class="banner-backdrop" aria-hidden="true"></div>
+    <div class="banner-vignette" aria-hidden="true"></div>
+    <div class="banner-noise" aria-hidden="true"></div>
 
-            <a id="banner-link" href="#">
-                مشاهده
-            </a>
+    <button class="banner-btn prev"
+            type="button"
+            aria-label="تبلیغ قبلی">
+        ❮
+    </button>
 
-            <div class="banner-indicators">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-            </div>
+    <div class="banner-content">
 
+        <div class="banner-topline">
+            <span class="banner-featured" id="bannerBadge">
+                ✦ FEATURED
+            </span>
+
+            <span class="banner-counter" id="bannerCounter">
+                01 / 04
+            </span>
+
+            <button class="banner-pause"
+                    id="bannerPause"
+                    type="button"
+                    aria-label="توقف پخش خودکار"
+                    title="توقف / پخش">
+                Ⅱ
+            </button>
         </div>
 
-        <button class="banner-btn next">
-            ❯
-        </button>
+        <div class="banner-copy">
+            <div class="banner-eyebrow" id="bannerEyebrow">
+                XLAND DIGITAL ECOSYSTEM
+            </div>
+
+            <h2 id="banner-title">XLAND GAME</h2>
+
+            <p id="banner-text">
+                وارد دنیایی جدید از بازی و سرگرمی شو.
+            </p>
+
+            <a id="banner-link" href="xland.html">
+                <span id="banner-link-text">مشاهده پروژه</span>
+                <span class="banner-link-arrow" aria-hidden="true">↗</span>
+            </a>
+        </div>
+
+        <div class="banner-bottom">
+            <div class="banner-indicators" id="bannerIndicators"></div>
+
+            <span class="banner-caption" id="bannerCaption">
+                DISCOVER SOMETHING NEW
+            </span>
+        </div>
 
     </div>
+
+    <button class="banner-btn next"
+            type="button"
+            aria-label="تبلیغ بعدی">
+        ❯
+    </button>
+
+    <div class="banner-progress-track">
+        <div class="banner-progress-bar" id="bannerProgress"></div>
+    </div>
+
+</section>
+
 
     <!-- =========================================
          MAIN CONTENT
     ========================================= -->
 
-    <div class="container">
+<div class="container xland-community">
 
-        <h1>
-            XLAND Hub
+    <!-- XLAND COMMUNITY HEADER -->
+    <div class="community-header">
+
+        <div class="community-kicker">
+            <span class="community-live-dot"></span>
+            XLAND COMMUNITY
+            <span class="community-version">COMMUNITY 7.0</span>
+        </div>
+
+        <h1 class="community-title">
+            WELCOME TO
+            <span>XLAND HUB</span>
         </h1>
 
-        <p class="subtitle">
-            پیشنهادها و نظرات خود را در بخش کامنت‌ها
-            با ما به اشتراک بگذارید
+        <p class="community-subtitle">
+            نظرات، پیشنهادها و ایده‌هایت را با جامعه XLAND به اشتراک بگذار.
         </p>
+
+        <div class="community-features">
+            <span>💬 نظرات کاربران</span>
+            <span>✦ ایده‌های جدید</span>
+            <span>🚀 ساخت آینده XLAND</span>
+        </div>
+
+        <div class="community-divider"></div>
+
+    </div>
+
 
         <input
             type="text"
@@ -1440,124 +1579,197 @@
          XLAND PROJECTS
     ========================================= -->
 
-    <section class="xland-projects">
+   
+<section class="xland-projects">
 
-        <h2 class="projects-title">
-            🚀 Xland Projects
-        </h2>
+    <h2 class="projects-title">
+        🚀 Xland Projects
+    </h2>
 
-        <p class="projects-subtitle">
-            پروژه‌ها و سرویس‌های اصلی اکوسیستم Xland
-        </p>
+    <p class="projects-subtitle">
+        پروژه‌ها و سرویس‌های اصلی اکوسیستم Xland
+    </p>
 
-        <div class="projects-grid">
+    <div class="projects-grid">
 
-            <div class="project-card">
+        <!-- 01 - WINLAND OS -->
+        <article class="project-card xland-modern-card reveal-card">
 
-                <div class="project-icon">
-                    🎮
-                </div>
-
-                <span class="project-type">
-                    GAME
-                </span>
-
-                <h3>
-                    Xland Game
-                </h3>
-
-                <p>
-                    بازی اصلی Xland با دنیایی
-                    اختصاصی و تجربه‌ای متفاوت
-                    برای بازیکنان.
-                </p>
-
-                <a href="xland.html" class="project-button">
-                    مشاهده بازی →
-                </a>
-
+            <div class="project-card-top">
+                <div class="project-icon">🖥️</div>
+                <span class="project-type">OPERATING SYSTEM</span>
             </div>
 
-            <div class="project-card">
+            <div class="project-card-number">01 / OS</div>
 
-                <div class="project-icon">
-                    👻
-                </div>
+            <h3>WINLAND</h3>
 
-                <span class="project-type">
-                    HORROR GAME
-                </span>
+            <p>
+                An independent operating system project
+                built by XLAND, bringing a new desktop
+                experience to life.
+            </p>
 
-                <h3>
-                    Endless Road Horror 3D
-                </h3>
+            <a href="winland.html" class="project-button">
+                EXPLORE WINLAND <span>↗</span>
+            </a>
 
-                <p>
-                    یک بازی ترسناک سه‌بعدی
-                    با جاده‌ای بی‌پایان،
-                    فضای تاریک و اتفاقات غیرمنتظره.
-                </p>
+        </article>
 
-                <a href="endless.html" class="project-button">
-                    مشاهده بازی →
-                </a>
 
+        <!-- 02 - XLANG -->
+        <article class="project-card xland-modern-card reveal-card">
+
+            <div class="project-card-top">
+                <div class="project-icon">⌨️</div>
+                <span class="project-type">PROGRAMMING LANGUAGE</span>
             </div>
 
-            <div class="project-card">
+            <div class="project-card-number">02 / DEV</div>
 
-                <div class="project-icon">
-                    🌍
-                </div>
+            <h3>XLANG</h3>
 
-                <span class="project-type">
-                    API
-                </span>
+            <p>
+                Explore the XLANG programming language
+                and its development environment,
+                XLANG Studio.
+            </p>
 
-                <h3>
-                    Xland API
-                </h3>
+            <a href="XLANG.html" class="project-button">
+                EXPLORE XLANG <span>↗</span>
+            </a>
 
-                <p>
-                    زیرساخت API برای اتصال
-                    پروژه‌ها و سرویس‌های مختلف
-                    Xland به یکدیگر.
-                </p>
+        </article>
 
-                <a href="api.html" class="project-button">
-                    مشاهده API →
-                </a>
 
+        <!-- 03 - WILD HORIZON -->
+        <article class="project-card xland-modern-card reveal-card">
+
+            <div class="project-card-top">
+                <div class="project-icon">🌄</div>
+                <span class="project-type">OPEN WORLD GAME</span>
             </div>
 
-            <div class="project-card">
+            <div class="project-card-number">03 / GAME</div>
 
-                <div class="project-icon">
-                    📜
-                </div>
+            <h3>WILD HORIZON</h3>
 
-                <span class="project-type">
-                    DEVELOPER
-                </span>
+            <p>
+                A vast open-world experience featuring
+                exploration, survival, vehicles
+                and a living world.
+            </p>
 
-                <h3>
-                    Xland Script
-                </h3>
+            <a href="open-world-game.html" class="project-button">
+                EXPLORE GAME <span>↗</span>
+            </a>
 
-                <p>
-                    بخش توسعه‌دهندگان Xland
-                    برای ابزارها، اسکریپت‌ها
-                    و منابع برنامه‌نویسی.
-                </p>
+        </article>
 
-                <a href="xland-script.html" class="project-button">
-                    مشاهده →
-                </a>
 
+        <!-- 04 - XLAND GAME -->
+        <article class="project-card reveal-card">
+
+            <div class="project-card-top">
+                <div class="project-icon">🎮</div>
+                <span class="project-type">GAME</span>
             </div>
 
-        </div>
-    </section>
+            <div class="project-card-number">04 / GAME</div>
+
+            <h3>Xland Game</h3>
+
+            <p>
+                بازی اصلی Xland با دنیایی
+                اختصاصی و تجربه‌ای متفاوت
+                برای بازیکنان.
+            </p>
+
+            <a href="xland.html" class="project-button">
+                مشاهده بازی <span>→</span>
+            </a>
+
+        </article>
+
+
+        <!-- 05 - ENDLESS ROAD -->
+        <article class="project-card reveal-card">
+
+            <div class="project-card-top">
+                <div class="project-icon">👻</div>
+                <span class="project-type">HORROR GAME</span>
+            </div>
+
+            <div class="project-card-number">05 / HORROR</div>
+
+            <h3>Endless Road Horror 3D</h3>
+
+            <p>
+                یک بازی ترسناک سه‌بعدی
+                با جاده‌ای بی‌پایان،
+                فضای تاریک و اتفاقات غیرمنتظره.
+            </p>
+
+            <a href="endless.html" class="project-button">
+                مشاهده بازی <span>→</span>
+            </a>
+
+        </article>
+
+
+        <!-- 06 - XLAND API -->
+        <article class="project-card reveal-card">
+
+            <div class="project-card-top">
+                <div class="project-icon">🌍</div>
+                <span class="project-type">API</span>
+            </div>
+
+            <div class="project-card-number">06 / API</div>
+
+            <h3>Xland API</h3>
+
+            <p>
+                زیرساخت API برای اتصال
+                پروژه‌ها و سرویس‌های مختلف
+                Xland به یکدیگر.
+            </p>
+
+            <a href="api.html" class="project-button">
+                مشاهده API <span>→</span>
+            </a>
+
+        </article>
+
+
+        <!-- 07 - XLAND SCRIPT -->
+        <article class="project-card reveal-card">
+
+            <div class="project-card-top">
+                <div class="project-icon">📜</div>
+                <span class="project-type">DEVELOPER</span>
+            </div>
+
+            <div class="project-card-number">07 / DEV</div>
+
+            <h3>Xland Script</h3>
+
+            <p>
+                بخش توسعه‌دهندگان Xland
+                برای ابزارها، اسکریپت‌ها
+                و منابع برنامه‌نویسی.
+            </p>
+
+            <a href="xland-script.html" class="project-button">
+                مشاهده <span>→</span>
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
 
     <!-- =========================================
          SCRIPTS
@@ -1576,6 +1788,8 @@
 
     <!-- XLAND COMMUNITY COMMENTS 2.0 -->
     <script src="xland-comments.js"></script>
+    <script src="xland-experience.js"></script>
+    <script src="xland-cinematic.js"></script>
 
 </body>
 </html>

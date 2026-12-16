@@ -1,9 +1,17 @@
+
 /* =========================================================
-   XLAND AI COPILOT
-   Xland Hub 5.2
+   XLAND AI COPILOT 6.0
+   NEXUS AI ENGINE
+   XLAND HUB
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    "use strict";
+
+    /* =====================================================
+       ELEMENTS
+    ===================================================== */
 
     const searchInput = document.getElementById("copilotSearch");
     const searchButton = document.getElementById("copilotSearchButton");
@@ -18,19 +26,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const suggestions = document.querySelectorAll(".copilot-suggestion");
 
-
     /* =====================================================
        SAFETY CHECK
     ===================================================== */
 
     if (!searchInput || !searchButton) {
-        console.warn("Xland AI Copilot: required elements not found.");
+        console.warn("XLAND NEXUS AI: Search elements not found.");
         return;
     }
 
+    searchInput.setAttribute("autocomplete", "off");
+    searchInput.setAttribute("aria-label", "جستجو در اکوسیستم XLAND");
+
+    if (resultBox) {
+        resultBox.setAttribute("aria-live", "polite");
+    }
+
+    if (noResultBox) {
+        noResultBox.setAttribute("aria-live", "polite");
+    }
 
     /* =====================================================
-       XLAND DESTINATIONS
+       XLAND DESTINATIONS DATABASE
     ===================================================== */
 
     const destinations = [
@@ -39,44 +56,36 @@ document.addEventListener("DOMContentLoaded", () => {
             keywords: [
                 "game",
                 "games",
+                "xland game",
                 "بازی",
                 "بازی ها",
                 "بازی‌ها",
-                "xland game"
+                "بازی های xland",
+                "بازی‌های xland"
             ],
-
             icon: "🎮",
-
             title: "Xland Game",
-
-            description:
-                "بازی اصلی Xland با دنیایی اختصاصی و تجربه‌ای متفاوت برای بازیکنان.",
-
+            description: "بازی اصلی Xland با دنیایی اختصاصی و تجربه‌ای متفاوت برای بازیکنان.",
             link: "xland.html"
         },
-
 
         {
             keywords: [
                 "endless",
-                "road",
+                "endless road",
+                "road horror",
                 "horror",
                 "ترس",
                 "ترسناک",
                 "جاده",
-                "endless road"
+                "جاده ترسناک",
+                "بازی ترسناک"
             ],
-
             icon: "👻",
-
             title: "Endless Road Horror 3D",
-
-            description:
-                "یک بازی ترسناک سه‌بعدی با جاده‌ای بی‌پایان و اتفاقات غیرمنتظره.",
-
+            description: "یک بازی ترسناک سه‌بعدی با جاده‌ای بی‌پایان و اتفاقات غیرمنتظره.",
             link: "endless.html"
         },
-
 
         {
             keywords: [
@@ -85,23 +94,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 "developer",
                 "developers",
                 "dev",
+                "programming",
+                "coding",
                 "کدنویسی",
                 "برنامه نویسی",
                 "برنامه‌نویسی",
                 "توسعه دهنده",
                 "توسعه‌دهنده"
             ],
-
             icon: "📜",
-
             title: "Xland Script",
-
-            description:
-                "مرکز توسعه‌دهندگان Xland برای اسکریپت‌ها، ابزارها و منابع برنامه‌نویسی.",
-
+            description: "مرکز توسعه‌دهندگان Xland برای اسکریپت‌ها، ابزارها و منابع برنامه‌نویسی.",
             link: "xland-script.html"
         },
-
 
         {
             keywords: [
@@ -111,37 +116,25 @@ document.addEventListener("DOMContentLoaded", () => {
                 "رابط برنامه نویسی",
                 "رابط برنامه‌نویسی"
             ],
-
             icon: "🌍",
-
             title: "Xland API",
-
-            description:
-                "زیرساخت API برای اتصال پروژه‌ها و سرویس‌های مختلف Xland.",
-
+            description: "زیرساخت API برای اتصال پروژه‌ها و سرویس‌های مختلف Xland.",
             link: "api.html"
         },
-
 
         {
             keywords: [
                 "news",
-                "news xland",
+                "xland news",
                 "اخبار",
                 "خبر",
                 "اخبار xland"
             ],
-
             icon: "📰",
-
             title: "Xland News",
-
-            description:
-                "آخرین اخبار، تغییرات و اتفاقات مربوط به اکوسیستم Xland.",
-
+            description: "آخرین اخبار، تغییرات و اتفاقات مربوط به اکوسیستم Xland.",
             link: "news.html"
         },
-
 
         {
             keywords: [
@@ -154,17 +147,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 "مشکل",
                 "تیکت"
             ],
-
             icon: "🛠️",
-
             title: "Xland Support",
-
-            description:
-                "مرکز پشتیبانی Xland برای دریافت راهنمایی و ارسال تیکت.",
-
+            description: "مرکز پشتیبانی Xland برای دریافت راهنمایی و ارسال تیکت.",
             link: "support.html"
         },
-
 
         {
             keywords: [
@@ -176,55 +163,41 @@ document.addEventListener("DOMContentLoaded", () => {
                 "مپ xland",
                 "ماینکرفت"
             ],
-
             icon: "🗺️",
-
             title: "Xland Map",
-
-            description:
-                "صفحه دانلود و اطلاعات مربوط به مپ Xland.",
-
+            description: "صفحه دانلود و اطلاعات مربوط به مپ Xland.",
             link: "xland-map.html"
         },
-
 
         {
             keywords: [
                 "video",
                 "videos",
+                "xland videos",
                 "ویدیو",
                 "ویدئو",
                 "فیلم"
             ],
-
             icon: "🎬",
-
             title: "Xland Videos",
-
-            description:
-                "ویدیوها و محتوای ویدیویی Xland.",
-
+            description: "ویدیوها و محتوای ویدیویی Xland.",
             link: "videos.html"
         },
-
 
         {
             keywords: [
                 "wild horizon",
                 "wild",
-                "horizon"
+                "horizon",
+                "open world",
+                "جهان باز",
+                "دنیای باز"
             ],
-
             icon: "🌄",
-
             title: "Wild Horizon Game",
-
-            description:
-                "پروژه بازی Wild Horizon در اکوسیستم Xland.",
-
+            description: "پروژه بازی Wild Horizon در اکوسیستم Xland.",
             link: "open-world-game.html"
         },
-
 
         {
             keywords: [
@@ -235,17 +208,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 "درباره ما",
                 "xland چیست"
             ],
-
             icon: "ℹ️",
-
             title: "About Xland",
-
-            description:
-                "با Xland، پروژه‌ها و مسیر شکل‌گیری این اکوسیستم بیشتر آشنا شوید.",
-
+            description: "با Xland، پروژه‌ها و مسیر شکل‌گیری این اکوسیستم بیشتر آشنا شوید.",
             link: "about.html"
         },
-
 
         {
             keywords: [
@@ -254,17 +221,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 "قوانین",
                 "قانون"
             ],
-
             icon: "📋",
-
             title: "Xland Rules",
-
-            description:
-                "قوانین و مقررات Xland Hub.",
-
+            description: "قوانین و مقررات Xland Hub.",
             link: "rules.html"
         },
-
 
         {
             keywords: [
@@ -272,41 +233,117 @@ document.addEventListener("DOMContentLoaded", () => {
                 "xland ai",
                 "copilot",
                 "هوش مصنوعی",
-                "هوش مصنوعی xland"
+                "هوش مصنوعی xland",
+                "دستیار هوشمند"
             ],
-
             icon: "🤖",
-
             title: "Xland AI",
-
-            description:
-                "ورود به Xland AI برای استفاده از دستیار هوش مصنوعی Xland.",
-
+            description: "ورود به Xland AI برای استفاده از دستیار هوش مصنوعی Xland.",
             link: "https://xland-ai-web.onrender.com/"
         }
 
     ];
 
-
     /* =====================================================
-       NORMALIZE TEXT
+       TEXT NORMALIZATION
     ===================================================== */
 
-    function normalizeText(text) {
+    function normalizeText(value) {
 
-        return text
+        return String(value || "")
             .toLowerCase()
             .trim()
             .replace(/ي/g, "ی")
             .replace(/ك/g, "ک")
             .replace(/[ًٌٍَُِّْ]/g, "")
+            .replace(/[^\p{L}\p{N}\s-]/gu, " ")
             .replace(/\s+/g, " ");
 
     }
 
+    /* =====================================================
+       TOKENIZER
+    ===================================================== */
+
+    function tokenize(value) {
+
+        return normalizeText(value)
+            .split(/\s+/)
+            .filter(word => word.length > 1);
+
+    }
 
     /* =====================================================
-       FIND DESTINATION
+       DESTINATION SCORING
+    ===================================================== */
+
+    function calculateScore(query, destination) {
+
+        const normalizedQuery = normalizeText(query);
+        const queryWords = new Set(tokenize(query));
+
+        let score = 0;
+
+        for (const keyword of destination.keywords) {
+
+            const normalizedKeyword = normalizeText(keyword);
+            const keywordWords = tokenize(keyword);
+
+            if (!normalizedKeyword) continue;
+
+            /* Exact phrase */
+
+            if (normalizedQuery === normalizedKeyword) {
+                score = Math.max(score, 100);
+                continue;
+            }
+
+            /* Complete phrase inside query */
+
+            if (
+                normalizedKeyword.length >= 3 &&
+                normalizedQuery.includes(normalizedKeyword)
+            ) {
+                score = Math.max(
+                    score,
+                    normalizedKeyword.split(" ").length > 1 ? 80 : 65
+                );
+
+                continue;
+            }
+
+            /* Word matching */
+
+            let matchedWords = 0;
+
+            for (const word of keywordWords) {
+
+                if (queryWords.has(word)) {
+                    matchedWords++;
+                }
+
+            }
+
+            if (matchedWords > 0) {
+
+                const matchRatio = matchedWords / keywordWords.length;
+
+                const currentScore =
+                    matchedWords * 12 +
+                    matchRatio * 15;
+
+                score = Math.max(score, currentScore);
+
+            }
+
+        }
+
+        return score;
+
+    }
+
+    /* =====================================================
+       FIND BEST DESTINATION
     ===================================================== */
 
     function findDestination(query) {
@@ -317,237 +354,182 @@ document.addEventListener("DOMContentLoaded", () => {
             return null;
         }
 
-
-        /* Exact / phrase match */
-
-        for (const destination of destinations) {
-
-            for (const keyword of destination.keywords) {
-
-                const normalizedKeyword =
-                    normalizeText(keyword);
-
-                if (
-                    normalizedQuery === normalizedKeyword ||
-                    normalizedQuery.includes(normalizedKeyword)
-                ) {
-
-                    return destination;
-
-                }
-
-            }
-
-        }
-
-
-        /* Word-based match */
-
-        const queryWords =
-            normalizedQuery.split(" ");
-
-        let bestMatch = null;
+        let bestDestination = null;
         let bestScore = 0;
 
-
         for (const destination of destinations) {
 
-            let score = 0;
-
-            for (const keyword of destination.keywords) {
-
-                const normalizedKeyword =
-                    normalizeText(keyword);
-
-                const keywordWords =
-                    normalizedKeyword.split(" ");
-
-
-                for (const queryWord of queryWords) {
-
-                    for (const keywordWord of keywordWords) {
-
-                        if (
-                            queryWord.length >= 3 &&
-                            keywordWord.length >= 3 &&
-                            (
-                                queryWord === keywordWord ||
-                                queryWord.includes(keywordWord) ||
-                                keywordWord.includes(queryWord)
-                            )
-                        ) {
-
-                            score++;
-
-                        }
-
-                    }
-
-                }
-
-            }
-
+            const score = calculateScore(
+                normalizedQuery,
+                destination
+            );
 
             if (score > bestScore) {
 
                 bestScore = score;
-
-                bestMatch = destination;
+                bestDestination = destination;
 
             }
 
         }
 
+        /* Avoid weak matches */
 
-        return bestMatch;
+        if (bestScore < 12) {
+            return null;
+        }
+
+        return bestDestination;
 
     }
 
+    /* =====================================================
+       HIDE RESULTS
+    ===================================================== */
+
+    function hideResults() {
+
+        resultBox?.classList.remove("show");
+        noResultBox?.classList.remove("show");
+
+    }
 
     /* =====================================================
-       SHOW RESULT
+       SHOW DESTINATION
     ===================================================== */
 
     function showResult(destination) {
 
         if (!destination) {
 
-            resultBox.classList.remove("show");
-
-            noResultBox.classList.add("show");
+            resultBox?.classList.remove("show");
+            noResultBox?.classList.add("show");
 
             return;
 
         }
 
+        noResultBox?.classList.remove("show");
 
-        noResultBox.classList.remove("show");
+        if (
+            !resultBox ||
+            !resultIcon ||
+            !resultTitle ||
+            !resultDescription ||
+            !resultLink
+        ) {
+            console.warn("XLAND NEXUS AI: Result elements are incomplete.");
+            return;
+        }
 
+        resultIcon.textContent = destination.icon;
+        resultTitle.textContent = destination.title;
+        resultDescription.textContent = destination.description;
+        resultLink.href = destination.link;
 
-        resultIcon.textContent =
-            destination.icon;
-
-
-        resultTitle.textContent =
-            destination.title;
-
-
-        resultDescription.textContent =
-            destination.description;
-
-
-        resultLink.href =
-            destination.link;
-
+        /* Restart animation */
 
         resultBox.classList.remove("show");
 
-
-        /*
-         * Force animation restart
-         */
-
         void resultBox.offsetWidth;
-
 
         resultBox.classList.add("show");
 
     }
 
-
     /* =====================================================
-       SEARCH
+       SEARCH ENGINE
     ===================================================== */
 
     function performSearch() {
 
-        const query =
-            searchInput.value;
+        const query = searchInput.value.trim();
 
-        if (!query.trim()) {
+        if (!query) {
 
-            resultBox.classList.remove("show");
-
-            noResultBox.classList.remove("show");
+            hideResults();
+            searchInput.focus();
 
             return;
 
         }
 
-
-        const destination =
-            findDestination(query);
-
+        const destination = findDestination(query);
 
         showResult(destination);
 
     }
 
-
     /* =====================================================
-       BUTTON
+       SEARCH BUTTON
     ===================================================== */
 
-    searchButton.addEventListener(
-        "click",
-        performSearch
-    );
-
+    searchButton.addEventListener("click", performSearch);
 
     /* =====================================================
        ENTER KEY
     ===================================================== */
 
-    searchInput.addEventListener(
-        "keydown",
-        (event) => {
+    searchInput.addEventListener("keydown", event => {
 
-            if (event.key === "Enter") {
+        if (event.key === "Enter") {
 
-                event.preventDefault();
+            event.preventDefault();
 
-                performSearch();
-
-            }
+            performSearch();
 
         }
-    );
 
+        if (event.key === "Escape") {
+
+            hideResults();
+            searchInput.value = "";
+
+        }
+
+    });
+
+    /* =====================================================
+       LIVE INPUT RESET
+    ===================================================== */
+
+    searchInput.addEventListener("input", () => {
+
+        if (!searchInput.value.trim()) {
+            hideResults();
+        }
+
+    });
 
     /* =====================================================
        QUICK SUGGESTIONS
     ===================================================== */
 
-    suggestions.forEach(
-        (button) => {
+    suggestions.forEach(button => {
 
-            button.addEventListener(
-                "click",
-                () => {
+        button.addEventListener("click", () => {
 
-                    const query =
-                        button.dataset.query ||
-                        button.textContent;
+            const query =
+                button.dataset.query ||
+                button.textContent ||
+                "";
 
-                    searchInput.value =
-                        query.trim();
+            searchInput.value = query.trim();
 
-                    performSearch();
+            performSearch();
 
-                    searchInput.focus();
+            searchInput.focus();
 
-                }
-            );
+        });
 
-        }
-    );
-
+    });
 
     /* =====================================================
        INITIAL STATE
     ===================================================== */
 
-    resultBox.classList.remove("show");
-    noResultBox.classList.remove("show");
+    hideResults();
+
+    console.log("XLAND NEXUS AI 6.0 initialized successfully.");
 
 });
